@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 
@@ -22,37 +23,42 @@ def main() -> None:
     ap.add_argument("--model", required=True)
     ap.add_argument("--label", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--extra", default="{}", help="額外 JSON 參數併入請求")
     a = ap.parse_args()
     reps = json.load(open(a.reports))
     extra = json.loads(a.extra)
-    n_ok = n = 0
+    jobs = [(i, rep, lang) for i, rep in enumerate(reps) for lang in ("zh", "en")]
+
+    def one(job):
+        i, rep, lang = job
+        t = time.time()
+        err = text = None
+        usage = {}
+        try:
+            r = requests.post(f"{a.base}/chat/completions", timeout=300, json={
+                "model": a.model, "messages": build_messages(rep, lang), "temperature": 0.2,
+                "max_tokens": 768, **extra})
+            r.raise_for_status()
+            j = r.json()
+            text = (j["choices"][0]["message"].get("content") or "").strip()
+            usage = j.get("usage", {})
+        except Exception as e:  # noqa: BLE001
+            err = str(e)[:300]
+        g = guard(text, rep, lang) if text else ["no output"]
+        return {"label": a.label, "idx": i, "study": rep["study_id"], "category": rep["exam_category"],
+                "baseline": rep.get("baseline", True), "lang": lang, "template": template_text(rep, lang),
+                "text": text, "guard": g, "error": err, "latency_s": round(time.time() - t, 2), "usage": usage}
+
+    t0 = time.time()
+    with ThreadPoolExecutor(a.workers) as ex:
+        rows = list(ex.map(one, jobs))
     with open(a.out, "a") as f:
-        for i, rep in enumerate(reps):
-            for lang in ("zh", "en"):
-                msgs = build_messages(rep, lang)
-                t = time.time()
-                err = text = None
-                try:
-                    r = requests.post(f"{a.base}/chat/completions", timeout=300, json={
-                        "model": a.model, "messages": msgs, "temperature": 0.2, "max_tokens": 768, **extra})
-                    r.raise_for_status()
-                    j = r.json()
-                    text = (j["choices"][0]["message"].get("content") or "").strip()
-                    usage = j.get("usage", {})
-                except Exception as e:  # noqa: BLE001
-                    err, usage = str(e)[:300], {}
-                dt = time.time() - t
-                g = guard(text, rep, lang) if text else ["no output"]
-                n += 1
-                n_ok += not g
-                f.write(json.dumps({"label": a.label, "idx": i, "study": rep["study_id"],
-                                    "category": rep["exam_category"], "baseline": rep.get("baseline", True),
-                                    "lang": lang, "template": template_text(rep, lang), "text": text,
-                                    "guard": g, "error": err, "latency_s": round(dt, 2), "usage": usage},
-                                   ensure_ascii=False) + "\n")
-                f.flush()
-    print(f"{a.label}: guard pass {n_ok}/{n}")
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    n, n_ok = len(rows), sum(not r["guard"] for r in rows)
+    errs = sum(bool(r["error"]) for r in rows)
+    print(f"{a.label}: guard pass {n_ok}/{n}, request errors {errs}, wall {time.time() - t0:.0f}s")
 
 
 if __name__ == "__main__":
