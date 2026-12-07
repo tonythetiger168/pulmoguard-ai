@@ -1,0 +1,2 @@
+NVIDIA L4
+elapsed_min 0
