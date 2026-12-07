@@ -1,0 +1,348 @@
+W1207 14:04:27.823000 1633 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 14:04:27.823000 1633 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 14:04:27.823000 1633 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(APIServer pid=1633) INFO 12-07 14:04:34 [startup.py:38] 
+(APIServer pid=1633) INFO 12-07 14:04:34 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=1633) INFO 12-07 14:04:34 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.34.0
+(APIServer pid=1633) INFO 12-07 14:04:34 [startup.py:38]   █▄█▀ █     █     █     █  model   chienhsinlin/helioslm-chat-e4b
+(APIServer pid=1633) INFO 12-07 14:04:34 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1633) INFO 12-07 14:04:34 [startup.py:38] 
+(APIServer pid=1633) INFO 12-07 14:04:34 [startup.py:96] non-default args: {'model_tag': 'chienhsinlin/helioslm-chat-e4b', 'model': 'chienhsinlin/helioslm-chat-e4b', 'dtype': 'bfloat16', 'max_model_len': 8192, 'served_model_name': ['m'], 'gpu_memory_utilization': 0.88, 'limit_mm_per_prompt': {'image': 0, 'audio': 0}}
+(APIServer pid=1633) INFO 12-07 14:04:35 [model.py:761] Resolved architecture: Gemma4ForConditionalGeneration
+(APIServer pid=1633) INFO 12-07 14:04:35 [model.py:2214] Using max model len 8192
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:  17%|█▋        | 2/12 [00:00<00:00, 11.81it/s]Fetching 12 files:  92%|█████████▏| 11/12 [00:00<00:00, 32.07it/s]Fetching 12 files: 100%|██████████| 12/12 [00:01<00:00,  6.52it/s]
+(APIServer pid=1633) INFO 12-07 14:04:41 [config.py:595] Gemma4 model has heterogeneous head dimensions {'sliding_attention': 256, 'full_attention': 512}. FA4 not available, forcing TRITON_ATTN backend.
+(APIServer pid=1633) INFO 12-07 14:04:42 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=1633) INFO 12-07 14:05:00 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+W1207 14:05:02.174000 1775 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 14:05:02.174000 1775 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 14:05:02.174000 1775 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(EngineCore pid=1775) INFO 12-07 14:05:06 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='chienhsinlin/helioslm-chat-e4b', speculative_config=None, tokenizer='chienhsinlin/helioslm-chat-e4b', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=m, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(EngineCore pid=1775) INFO 12-07 14:05:08 [parallel_state.py:1935] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_77419c5b67814427b684581bf4fcf827 backend=nccl
+(EngineCore pid=1775) INFO 12-07 14:05:08 [parallel_state.py:2394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=1775) INFO 12-07 14:05:08 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=1775) INFO 12-07 14:05:09 [model_runner.py:412] Loading model from scratch...
+(EngineCore pid=1775) INFO 12-07 14:05:09 [cuda.py:489] Using AttentionBackendEnum.TRITON_ATTN backend.
+(EngineCore pid=1775) INFO 12-07 14:05:09 [cuda.py:489] Using AttentionBackendEnum.TRITON_ATTN backend.
+(EngineCore pid=1775) INFO 12-07 14:05:10 [base_loader.py:95] Initializing model took 1.203557 seconds
+(APIServer pid=1633) INFO 12-07 14:05:14 [base.py:283] Multi-modal warmup completed in 13.490s
+(EngineCore pid=1775) INFO 12-07 14:06:36 [weight_utils.py:567] Time spent downloading weights for chienhsinlin/helioslm-chat-e4b: 85.333111 seconds
+(EngineCore pid=1775) INFO 12-07 14:06:36 [weight_utils.py:1154] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 14.89 GiB. Available RAM: 21.84 GiB.
+(EngineCore pid=1775) INFO 12-07 14:06:36 [weight_utils.py:1177] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.37s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.37s/it]
+
+(EngineCore pid=1775) INFO 12-07 14:06:38 [default_loader.py:543] Loading weights took 1.77 seconds
+(EngineCore pid=1775) INFO 12-07 14:06:39 [model_runner.py:441] Model loading took 14.5 GiB memory and 90.603387 seconds
+(EngineCore pid=1775) INFO 12-07 14:06:39 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=1775) INFO 12-07 14:06:39 [torch_utils.py:301] Reducing Torch threads from 24 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=1775) INFO 12-07 14:06:39 [utils.py:419] Using LBNHC KV cache layout.
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2043.76it/s]
+(EngineCore pid=1775) INFO 12-07 14:06:56 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 2496 tokens, and profiled with 1 video items of the maximum feature size.
+[rank0]:[W1207 14:06:56.785722172 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.818385224 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.820337869 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.822282372 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.824335239 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.826309196 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.828542506 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.834295743 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.837318548 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.839283562 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.841332733 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.844267815 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.846308443 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.848282861 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.850419965 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.852272960 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.854486640 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.856324211 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.858556439 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.861289024 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.863316974 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.865300555 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.867508577 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.869265867 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.871349630 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.874562242 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.877299294 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.879318680 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.882329126 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.884326219 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.886279885 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.888326773 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.890311286 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.892581933 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.897286703 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.900336729 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:56.902303706 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.904321960 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.906283659 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.908306731 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.910292205 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.912437953 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.914635939 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.917326942 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.920287052 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.922517327 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.924262057 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.927304572 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.930294807 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.932623211 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.934458348 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.936521100 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.938863765 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.941466845 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.943549807 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.945527420 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.947526986 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.949457518 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.951536164 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.953494618 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.955914009 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.960533080 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.962516381 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.964508816 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.966540291 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.968475650 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.970542338 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.972505509 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.974733010 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.977474739 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.979564211 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.981511789 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.983898541 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.986477163 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.988535058 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.990497027 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.992842537 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.995474950 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.997540026 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.999887759 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.002463717 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.004557776 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.006498083 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.008534495 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.010462643 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.012529661 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.014513633 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.016854466 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.021505645 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.023594346 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+[rank0]:[W1207 14:06:57.025521593 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 13762560, total: 23661248512).
+(EngineCore pid=1775) INFO 12-07 14:06:57 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=1775) INFO 12-07 14:07:05 [backends.py:1110] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/330b94bd06/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=1775) INFO 12-07 14:07:05 [backends.py:1167] [backbone] Dynamo bytecode transform time: 7.43 s
+[rank0]:W1207 14:07:06.372000 1775 torch/_inductor/utils.py:1806] Not enough SMs to use max_autotune_gemm mode
+[rank0]:[W1207 14:07:08.297028204 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 50331648 bytes (free: 9568256, total: 23661248512).
+[rank0]:[W1207 14:07:08.396103464 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 47316992, total: 23661248512).
+[rank0]:[W1207 14:07:08.399316977 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 44040192 bytes (free: 30539776, total: 23661248512).
+[rank0]:[W1207 14:07:10.842194269 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 83886080 bytes (free: 53608448, total: 23661248512).
+[rank0]:[W1207 14:07:10.845696199 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 50331648 bytes (free: 15859712, total: 23661248512).
+[rank0]:[W1207 14:07:11.076511312 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 50331648 bytes (free: 32636928, total: 23661248512).
+[rank0]:[W1207 14:07:11.164787188 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 66191360, total: 23661248512).
+[rank0]:[W1207 14:07:12.031662090 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 44040192 bytes (free: 15859712, total: 23661248512).
+[rank0]:[W1207 14:07:13.708064545 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 134217728 bytes (free: 38928384, total: 23661248512).
+[rank0]:[W1207 14:07:14.581180622 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 83886080 bytes (free: 53608448, total: 23661248512).
+[rank0]:[W1207 14:07:17.322011544 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 134217728 bytes (free: 59899904, total: 23661248512).
+[rank0]:[W1207 14:07:18.000787399 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 83886080 bytes (free: 78774272, total: 23661248512).
+(EngineCore pid=1775) INFO 12-07 14:07:18 [backends.py:421] [backbone] Compiling a graph for compile range (1, 2048) takes 12.92 s
+(EngineCore pid=1775) INFO 12-07 14:07:22 [backends.py:952] collected artifacts: 43 entries, 9 artifacts, 33110514 bytes total
+(EngineCore pid=1775) INFO 12-07 14:07:22 [decorators.py:752] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/e502d587dcbda0a57aaa4f67f201b18000e4b7bf53b11daf5cda379d3087813a/rank_0_0/model
+(EngineCore pid=1775) INFO 12-07 14:07:22 [monitor.py:62] [backbone] torch.compile took 24.84 s in total
+(EngineCore pid=1775) INFO 12-07 14:07:22 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.01 s
+[rank0]:[W1207 14:07:22.595479360 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 134217728 bytes (free: 43122688, total: 23661248512).
+[rank0]:[W1207 14:07:22.602508167 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 134217728 bytes (free: 78774272, total: 23661248512).
+[rank0]:[W1207 14:07:23.077312983 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 268435456 bytes (free: 89260032, total: 23661248512).
+[rank0]:[W1207 14:07:23.747227617 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 268435456 bytes (free: 101842944, total: 23661248512).
+[rank0]:[W1207 14:07:23.767562241 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 268435456 bytes (free: 106037248, total: 23661248512).
+(EngineCore pid=1775) INFO 12-07 14:07:25 [gpu_worker.py:795] Available KV cache memory: 3.7 GiB
+(EngineCore pid=1775) INFO 12-07 14:07:25 [kv_cache_utils.py:861] kv cache group sizes (128, 128, 128, 128, 128, 64)
+(EngineCore pid=1775) INFO 12-07 14:07:25 [kv_cache_utils.py:862] kv lcm block sizes 128
+(EngineCore pid=1775) INFO 12-07 14:07:25 [kernel_warmup.py:294] JIT kernel warmup starting.
+(EngineCore pid=1775) INFO 12-07 14:07:25 [kernel_warmup.py:304] JIT kernel warmup finished in 0.00s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:05,  8.34it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:05,  9.05it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:05,  9.41it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:04,  9.53it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:00<00:04,  9.61it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:04,  9.34it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:00<00:04,  9.54it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:00<00:04,  9.52it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:00<00:04,  9.66it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:01<00:04,  9.84it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:01<00:03, 10.17it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:01<00:03, 10.70it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:01<00:03, 11.15it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:01<00:02, 11.43it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:02<00:02, 10.66it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:02<00:02, 11.34it/s]Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:02<00:02, 11.13it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:02<00:02, 11.56it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:02<00:01, 12.21it/s]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:02<00:01, 12.42it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:03<00:01, 12.50it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:03<00:01, 13.02it/s]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:03<00:01, 12.92it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:03<00:00, 12.86it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:04<00:02,  3.79it/s]Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:04<00:01,  4.91it/s]Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:05<00:00,  6.08it/s]Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:05<00:00,  7.45it/s]Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:05<00:00,  8.89it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:05<00:00, 10.29it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:05<00:00,  9.28it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:00<00:02, 13.80it/s]Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:00<00:02, 14.40it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:01, 14.82it/s]Capturing CUDA graphs (FULL):  23%|██▎       | 8/35 [00:00<00:01, 15.07it/s]Capturing CUDA graphs (FULL):  29%|██▊       | 10/35 [00:00<00:01, 14.80it/s]Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:00<00:01, 14.87it/s]Capturing CUDA graphs (FULL):  40%|████      | 14/35 [00:00<00:01, 15.26it/s]Capturing CUDA graphs (FULL):  46%|████▌     | 16/35 [00:01<00:01, 15.59it/s]Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:01<00:01, 16.15it/s]Capturing CUDA graphs (FULL):  57%|█████▋    | 20/35 [00:01<00:00, 16.09it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 22/35 [00:01<00:00, 16.55it/s]Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:01<00:00, 16.94it/s]Capturing CUDA graphs (FULL):  74%|███████▍  | 26/35 [00:01<00:00, 17.24it/s]Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:01<00:00, 17.43it/s]Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:01<00:00, 17.31it/s]Capturing CUDA graphs (FULL):  91%|█████████▏| 32/35 [00:01<00:00, 17.78it/s]Capturing CUDA graphs (FULL):  97%|█████████▋| 34/35 [00:02<00:00, 18.23it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:02<00:00, 16.51it/s]
+(EngineCore pid=1775) INFO 12-07 14:07:41 [model_runner.py:1216] Graph capturing finished in 9 secs, took 0.72 GiB
+(EngineCore pid=1775) INFO 12-07 14:07:41 [gpu_worker.py:1175] Free memory on device (21.78/22.04 GiB) on startup. Desired GPU memory utilization is (0.88, 19.39 GiB). Actual usage is 14.8 GiB for consumed memory (weights + non-torch), 0.9 GiB for peak activation, and 0.72 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=3040134595` (2.83 GiB) to fit into requested memory, or `--kv-cache-memory=5606854656` (5.22 GiB) to fully utilize gpu memory. Current kv cache memory in use is 3.7 GiB.
+(EngineCore pid=1775) INFO 12-07 14:07:44 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=1775) WARNING 12-07 14:07:45 [extensible_kv_cache.py:662] gpu_memory_utilization=0.88 caps this instance at 19.39 GiB, keeping 1.39 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+(EngineCore pid=1775) INFO 12-07 14:07:45 [extensible_kv_cache.py:693] Memory after warmup: 6.06 GiB free, 0.01 GiB committed to the KV cache, 1.24 GiB kept for transient activations (1.01 GiB allocated at peak, 1.24 GiB of torch reservation growth); 2488 KV cache blocks (2.43 GiB) fit within the requested 19.39 GiB. Torch may reserve up to 18.22 GiB.
+(EngineCore pid=1775) INFO 12-07 14:07:45 [kv_cache_utils.py:1168] GPU KV cache size: 65,117 tokens, Maximum concurrency for 8,192 tokens per request: 7.95x
+(EngineCore pid=1775) INFO 12-07 14:07:45 [extensible_kv_cache.py:536] Extended KV cache to 2488 blocks (2.43 GiB).
+(EngineCore pid=1775) INFO 12-07 14:07:45 [core.py:451] init engine (profile, create kv cache, warmup model) took 66.09 s (compilation: 24.84 s)
+(EngineCore pid=1775) INFO 12-07 14:07:46 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=1633) INFO 12-07 14:07:46 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=1633) INFO 12-07 14:07:46 [factories.py:105] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=1633) INFO 12-07 14:07:49 [hf.py:743] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=1633) WARNING 12-07 14:07:49 [model.py:1931] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 64, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=1633) INFO 12-07 14:07:49 [entry.py:139] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:188] Available routes are:
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /docs, Methods: HEAD, GET
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /load, Methods: GET
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /version, Methods: GET
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /kv_event_sources, Methods: GET
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /health, Methods: GET
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /metrics, Methods: GET
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /tokenize, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /detokenize, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/models, Methods: GET
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/systemone, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/decisions, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /ping, Methods: GET
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /ping, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /invocations, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/responses, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/completions, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/messages, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /generative_scoring, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/messages/render, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/completions/render, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/responses/render, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=1633) INFO 12-07 14:07:49 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST
+INFO:     Started server process [1633]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:58548 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58552 - "GET /v1/models HTTP/1.1" 200 OK
+(EngineCore pid=1775) WARNING 12-07 14:07:52 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+INFO:     127.0.0.1:58592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58564 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58578 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58580 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58620 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58602 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58618 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1633) INFO 12-07 14:07:59 [loggers.py:335] Engine 000: Avg prompt throughput: 169.1 tokens/s, Avg generation throughput: 85.4 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.9%, Prefix cache hit rate: 42.7%
+INFO:     127.0.0.1:42068 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42082 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42064 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42084 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42112 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42108 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42114 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42146 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42136 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42180 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42162 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42176 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42188 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42174 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42196 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1633) INFO 12-07 14:08:09 [loggers.py:335] Engine 000: Avg prompt throughput: 334.4 tokens/s, Avg generation throughput: 186.4 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.0%, Prefix cache hit rate: 38.4%
+INFO:     127.0.0.1:49490 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49476 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49518 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49504 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49538 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49588 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49544 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49546 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49562 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49614 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49578 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49552 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49598 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1633) INFO 12-07 14:08:19 [loggers.py:335] Engine 000: Avg prompt throughput: 372.4 tokens/s, Avg generation throughput: 184.8 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.1%, Prefix cache hit rate: 36.2%
+INFO:     127.0.0.1:39254 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39268 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39252 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39276 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39280 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39292 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39324 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39310 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39346 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39328 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39372 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39338 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1633) INFO 12-07 14:08:29 [loggers.py:335] Engine 000: Avg prompt throughput: 401.2 tokens/s, Avg generation throughput: 184.2 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.8%, Prefix cache hit rate: 34.3%
+INFO:     127.0.0.1:39360 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39480 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39494 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39510 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39488 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39506 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39520 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39540 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39526 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1633) INFO 12-07 14:08:39 [loggers.py:335] Engine 000: Avg prompt throughput: 245.6 tokens/s, Avg generation throughput: 189.2 tokens/s, Running: 7 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.9%, Prefix cache hit rate: 34.3%
+INFO:     127.0.0.1:39546 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39542 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39556 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59690 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39578 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59700 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59706 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59726 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59710 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59746 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59778 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59742 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59762 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1633) INFO 12-07 14:08:49 [loggers.py:335] Engine 000: Avg prompt throughput: 446.3 tokens/s, Avg generation throughput: 181.0 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 7.2%, Prefix cache hit rate: 32.9%
+INFO:     127.0.0.1:34922 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34912 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34932 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34966 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34944 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34956 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34992 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34976 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1633) INFO 12-07 14:08:59 [loggers.py:335] Engine 000: Avg prompt throughput: 331.9 tokens/s, Avg generation throughput: 184.2 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 8.5%, Prefix cache hit rate: 32.4%
+INFO:     127.0.0.1:34994 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35026 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35038 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35010 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35028 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34216 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34254 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34240 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1633) INFO 12-07 14:09:06 [launcher.py:256] [shutdown] API server: shutdown triggered
+(APIServer pid=1633) INFO 12-07 14:09:06 [launcher.py:269] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=1633) INFO 12-07 14:09:06 [core_client.py:822] [shutdown] MPClient: start timeout=0s
+(APIServer pid=1633) INFO 12-07 14:09:06 [core_client.py:824] [shutdown] MPClient: stopping engine manager
+(APIServer pid=1633) INFO 12-07 14:09:06 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=1633) WARNING 12-07 14:09:06 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=1633) WARNING 12-07 14:09:06 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 1775
+(APIServer pid=1633) INFO 12-07 14:09:06 [core_client.py:826] [shutdown] MPClient: engine manager stopped
+(APIServer pid=1633) INFO 12-07 14:09:06 [core_client.py:827] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=1633) INFO 12-07 14:09:06 [core_client.py:829] [shutdown] MPClient: complete
+(APIServer pid=1633) INFO 12-07 14:09:06 [launcher.py:278] [shutdown] API server: engine client stopped
+(APIServer pid=1633) INFO 12-07 14:09:06 [launcher.py:281] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=1633) INFO 12-07 14:09:07 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/usr/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

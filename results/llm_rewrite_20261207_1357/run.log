@@ -37,3 +37,6 @@ Cannot access gated repo for url https://huggingface.co/google/medgemma-2-e4b-it
 Access to model google/medgemma-2-E4B-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/medgemma-2-E4B-it to ask for access.
 == vLLM gemma4_e4b_bf16 (google/gemma-4-E4B-it) ==
 gemma4_e4b_bf16: guard pass 100/100, request errors 0, wall 76s
+results pushed (gemma4_e4b_bf16): https://github.com/tonythetiger168/pulmoguard-ai/tree/pilot-results/results/llm_rewrite_20261207_1357
+== vLLM helioslm_chat_e4b_bf16 (chienhsinlin/helioslm-chat-e4b) ==
+helioslm_chat_e4b_bf16: guard pass 100/100, request errors 0, wall 75s

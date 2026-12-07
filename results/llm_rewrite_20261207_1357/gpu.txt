@@ -1,2 +1,2 @@
 NVIDIA L4
-elapsed_min 6
+elapsed_min 11
