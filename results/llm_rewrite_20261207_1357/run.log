@@ -40,3 +40,8 @@ gemma4_e4b_bf16: guard pass 100/100, request errors 0, wall 76s
 results pushed (gemma4_e4b_bf16): https://github.com/tonythetiger168/pulmoguard-ai/tree/pilot-results/results/llm_rewrite_20261207_1357
 == vLLM helioslm_chat_e4b_bf16 (chienhsinlin/helioslm-chat-e4b) ==
 helioslm_chat_e4b_bf16: guard pass 100/100, request errors 0, wall 75s
+results pushed (helioslm_chat_e4b_bf16): https://github.com/tonythetiger168/pulmoguard-ai/tree/pilot-results/results/llm_rewrite_20261207_1357
+== Ollama 4-bit (RTX 4060 class) ==
+debconf: delaying package configuration, since apt-utils is not installed
+ollama medgemma2:e4b-bf16: failed or timed out
+ollama gemma4:e4b-it-bf16: failed or timed out

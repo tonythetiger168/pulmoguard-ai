@@ -1,0 +1,35 @@
+  Model
+    architecture        gemma4             
+    parameters          7.5B               
+    context length      131072             
+    embedding length    2560               
+    quantization        BF16               
+    renderer            gemma4-small       
+    parser              gemma4             
+    template source     renderer_parser    
+
+  Capabilities
+    completion     
+    vision         
+    audio          
+    tools          
+    thinking       
+        levels     false, true    
+        default    true           
+
+  Projector
+    architecture        clip       
+    parameters          478.09M    
+    embedding length    768        
+    dimensions          2560       
+
+  Parameters
+    temperature    1       
+    top_k          64      
+    top_p          0.95    
+
+  License
+    # Health AI Developer Foundations Terms of Use    
+    Last modified: November 15, 2024                  
+    ...                                               
+
