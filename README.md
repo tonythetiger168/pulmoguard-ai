@@ -34,7 +34,7 @@ pulmoguard-ai/
 │   ├── datasets/      # MONAI Dataset（LUNA16/LIDC）
 │   ├── models/        # 3D CNN / DenseNet / nnU-Net
 │   ├── cadx/          # radiomics + 風險模型
-│   └── agents/        # 追蹤管理 Agent（M12+）
+│   └── agents/        # PulmoGuard 智能體（影像判讀助理）；追蹤管理 Agent（M12+）
 ├── scripts/           # download_tcia.py / train_baseline.py
 ├── data/              # raw/（DICOM，gitignored）processed/
 ├── docs/              # 計劃書 / 執行手冊 / 資料庫目錄
@@ -83,6 +83,29 @@ python -m scripts.make_lungrads_report --detections examples/lungrads/detections
 - LIDC 分割仍在訓練，範例分割為 mock，報告會標註。
 - 追蹤檢查：`--tracks <tracks.csv>`（NLST 序列影像追蹤輸出，範例 `examples/lungrads/tracks_demo.csv`）會套用
   實性結節的新生、增大（平均直徑 >1.5 mm）與穩定降級規則；無法對位的結節退回基線規則。
+
+## PulmoGuard 智能體（影像判讀助理）
+
+把現有影像模型當成工具：一份 LDCT（可加前次影像）→ 偵測 → 分割 → 惡性度 →（對位、增大、新生）→
+規則式 Lung-RADS 報告 → 可以用中文或英文追問。LLM 只負責查事實和白話解釋，不能新增任何發現。
+
+```bash
+bash scripts/fetch_agent_models.sh          # 第一次：偵測器、LUNA25、LIDC 分割權重 → models/（約 0.5 GB）
+python -m scripts.pulmoguard_agent analyze --scan now.nii.gz --prior last_year.nii.gz --days 365 --out runs/agent/case1
+python -m scripts.pulmoguard_agent chat --case runs/agent/case1                  # 互動追問
+# 本機 LLM（RTX 4060 8 GB 可用 4-bit）：ollama pull gemma4:e4b，再加 --llm openai
+PULMOGUARD_LLM_MODEL=gemma4:e4b python -m scripts.pulmoguard_agent chat --case runs/agent/case1 --llm openai
+# 沒有影像、只有模型輸出（CPU）：
+python -m scripts.pulmoguard_agent analyze --tracks examples/lungrads/tracks_demo.csv --series demo-T1 --out runs/agent/demo
+```
+
+- 分析流程固定（`src/agents/imaging.py`），不讓 LLM 決定要跑哪個模型，小模型也不會漏步驟；每一步寫進 `agent_log.jsonl`。
+- 追問時 LLM 只能呼叫唯讀工具：`get_exam_summary`、`get_nodule`、`get_followup_plan`、`explain_lungrads`、`get_limitations`。
+  後端不支援 tool calling 時，自動改成把事實放進提示。
+- 回答守門（`src/agents/qa.py`）：出現事實裡沒有的數字、本病例沒有的 Lung-RADS 分級、或確診字眼 → 改用規則式回答。
+  問到咳血、呼吸困難、胸痛時，一律先提醒立即就醫。
+- 8 GB 顯卡：影像模型依序載入、用完釋放；LLM 在影像分析結束後才呼叫。HeliosLM 有 OpenAI 相容 server 後設定
+  `PULMOGUARD_LLM_BASE_URL` / `PULMOGUARD_LLM_MODEL` 即可換上。
 
 ## 開發路線圖
 
