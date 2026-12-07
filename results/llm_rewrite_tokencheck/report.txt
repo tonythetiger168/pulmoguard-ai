@@ -1,0 +1,5 @@
+gh_token_len=93
+gh_api_repo=200
+hf_medgemma=403
+hf_gemma4=200
+runpod_key_len=50
