@@ -23,6 +23,7 @@ def main() -> None:
     ap.add_argument("--model", required=True)
     ap.add_argument("--label", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--api", choices=["openai", "ollama"], default="openai")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--extra", default="{}", help="額外 JSON 參數併入請求")
     a = ap.parse_args()
@@ -36,13 +37,23 @@ def main() -> None:
         err = text = None
         usage = {}
         try:
-            r = requests.post(f"{a.base}/chat/completions", timeout=300, json={
-                "model": a.model, "messages": build_messages(rep, lang), "temperature": 0.2,
-                "max_tokens": 768, **extra})
-            r.raise_for_status()
-            j = r.json()
-            text = (j["choices"][0]["message"].get("content") or "").strip()
-            usage = j.get("usage", {})
+            if a.api == "ollama":  # Ollama 原生 API：可用 think=false 關掉思考模式
+                r = requests.post(f"{a.base}/api/chat", timeout=300, json={
+                    "model": a.model, "messages": build_messages(rep, lang), "stream": False, "think": False,
+                    "options": {"temperature": 0.2, "num_predict": 768}, **extra})
+                r.raise_for_status()
+                j = r.json()
+                text = (j["message"].get("content") or "").strip()
+                usage = {"completion_tokens": j.get("eval_count"), "prompt_tokens": j.get("prompt_eval_count"),
+                         "thinking_chars": len(j["message"].get("thinking") or "")}
+            else:
+                r = requests.post(f"{a.base}/chat/completions", timeout=300, json={
+                    "model": a.model, "messages": build_messages(rep, lang), "temperature": 0.2,
+                    "max_tokens": 768, **extra})
+                r.raise_for_status()
+                j = r.json()
+                text = (j["choices"][0]["message"].get("content") or "").strip()
+                usage = j.get("usage", {})
         except Exception as e:  # noqa: BLE001
             err = str(e)[:300]
         g = guard(text, rep, lang) if text else ["no output"]
