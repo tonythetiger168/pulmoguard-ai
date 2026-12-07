@@ -1,3 +1,39 @@
 name, memory.total [MiB]
 NVIDIA L4, 23034 MiB
 vllm 0.34.0
+results pushed (start): https://github.com/tonythetiger168/pulmoguard-ai/tree/pilot-results/results/llm_rewrite_20261207_1357
+== vLLM medgemma2_e4b_bf16 (google/medgemma-2-e4b-it) ==
+medgemma2_e4b_bf16: retry without --limit-mm-per-prompt
+medgemma2_e4b_bf16: server did not start
+  File "/usr/local/lib/python3.11/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 60, in build_async_engine_client
+    async with build_async_engine_client_from_engine_args(
+  File "/usr/lib/python3.11/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 82, in build_async_engine_client_from_engine_args
+    vllm_config = engine_args.create_engine_config(usage_context=usage_context)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/vllm/engine/arg_utils.py", line 2303, in create_engine_config
+    maybe_override_with_speculators(
+  File "/usr/local/lib/python3.11/dist-packages/vllm/transformers_utils/config.py", line 864, in maybe_override_with_speculators
+    config_dict, _ = PreTrainedConfig.get_config_dict(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/configuration_utils.py", line 933, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/configuration_utils.py", line 985, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/utils/hub.py", line 370, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/utils/hub.py", line 610, in cached_files
+    raise OSError(
+OSError: You are trying to access a gated repo.
+Make sure to have access to it at https://huggingface.co/google/medgemma-2-e4b-it.
+403 Client Error. (Request ID: Root=1-6b16bb7f-54cdf8ad46c049671c87eaf4;e7d226a4-2173-4aae-b2bb-ed1cf7191e5d)
+
+Cannot access gated repo for url https://huggingface.co/google/medgemma-2-e4b-it/resolve/394ee9f08c07a240872abc64a7b63e0bb8cbc13b/config.json.
+Access to model google/medgemma-2-E4B-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/medgemma-2-E4B-it to ask for access.
+== vLLM gemma4_e4b_bf16 (google/gemma-4-E4B-it) ==
+gemma4_e4b_bf16: guard pass 100/100, request errors 0, wall 76s
