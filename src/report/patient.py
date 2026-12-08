@@ -41,6 +41,22 @@ BANNED = [
 ]
 
 NUM_RE = re.compile(r"\d+(?:\.\d+)?")
+# 「Lung-RADS 4B」裡的 4 不能拿來當作「允許出現的數字」，否則 3 顆改成 4 顆也會過關
+CAT_TOKEN_RE = re.compile(r"Lung-?RADS\s*(?:category\s*|第\s*)?[0-4][ABX]?", re.IGNORECASE)
+ZH_NUM = {"一": 1, "兩": 2, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
+EN_NUM = {"one": 1, "a single": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+          "eight": 8, "nine": 9, "ten": 10}
+COUNT_RE = {
+    "zh": re.compile(r"(\d+|[一兩二三四五六七八九十])\s*(?:顆|個)(?:[^，。；\d]{0,8})?(?:結節|小點|病灶)"),
+    "en": re.compile(r"\b(\d+|one|a single|two|three|four|five|six|seven|eight|nine|ten)\s+"
+                     r"(?:\w+\s+){0,2}?(?:spots?|nodules?|lesions?)\b", re.IGNORECASE),
+}
+# 型態是「假設實性」時，病人說明不能自己寫成實性結節
+SOLID_RE = {"zh": re.compile(r"實性(?:的)?(?:小)?結節"), "en": re.compile(r"\bsolid (?:\w+ )?(?:nodules?|spots?)\b", re.I)}
+# 原稿說「沒有變大」，改寫不能變成「沒有變化／穩定」（縮小也算有變化）
+NO_GROWTH = {"zh": "沒有變大", "en": "have not grown"}
+NO_CHANGE_RE = {"zh": re.compile(r"(?:沒有|無|未)(?:明顯)?(?:任何)?(?:變化|改變)|大小(?:維持)?不變|穩定"),
+                "en": re.compile(r"\b(?:unchanged|no change|not changed|stable|remained the same)\b", re.I)}
 CAT_RE = re.compile(r"Lung-?RADS\s*(?:category\s*|第\s*)?([0-4][ABX]?)", re.IGNORECASE)
 
 
@@ -84,17 +100,31 @@ def _norm(x: str) -> str:
     return str(float(x)).rstrip("0").rstrip(".") if "." in x else str(int(x))
 
 
+def _numbers(text: str) -> set[str]:
+    return {_norm(m) for m in NUM_RE.findall(CAT_TOKEN_RE.sub(" ", text))}
+
+
 def allowed_numbers(rep: dict, lang: str) -> set[str]:
     texts = [template_text(rep, lang), rep["impression"][lang], rep["management"][lang]]
     texts += [s[lang] for s in rep["findings"]]
-    return {_norm(m) for t in texts for m in NUM_RE.findall(t)} | {"0", "1"}
+    return {n for t in texts for n in _numbers(t)} | {"0", "1"}
+
+
+def _shown_nodules(rep: dict) -> list[dict]:
+    excluded = {a["nodule_id"] for a in rep.get("nodule_assessments", []) if a.get("excluded")}
+    return [n for n in rep["inputs"]["nodules"] if n["nodule_id"] not in excluded]
+
+
+def _count(tok: str) -> int:
+    t = tok.lower()
+    return int(t) if t.isdigit() else ZH_NUM.get(t, EN_NUM.get(t, -1))
 
 
 def guard(text: str, rep: dict, lang: str) -> list[str]:
     """回傳違規清單；空清單代表通過。"""
     errs = []
     ok = allowed_numbers(rep, lang)
-    extra = sorted({_norm(m) for m in NUM_RE.findall(text)} - ok)
+    extra = sorted(_numbers(text) - ok)
     if extra:
         errs.append(f"numbers not in model outputs: {extra}")
     cats = {c.upper() for c in CAT_RE.findall(text)}
@@ -103,6 +133,17 @@ def guard(text: str, rep: dict, lang: str) -> list[str]:
     wrong = cats - {rep["exam_category"]}
     if wrong & set(CATEGORY_ORDER):
         errs.append(f"other Lung-RADS categories mentioned: {sorted(wrong)}")
+    shown = _shown_nodules(rep)
+    if shown:  # 第一次提到的結節顆數必須和報告一致
+        m = COUNT_RE[lang].search(text)
+        if m and _count(m.group(1)) != len(shown):
+            errs.append(f"nodule count {m.group(1)!r} != {len(shown)}")
+    if any(n.get("type_source", "assumed") == "assumed" for n in shown) and SOLID_RE[lang].search(text):
+        if not SOLID_RE[lang].search(template_text(rep, lang)):
+            errs.append("nodule type stated but only assumed")
+    tmpl = template_text(rep, lang)  # 第 3 類的說明本身就有「確認沒有變化」，所以比次數
+    if NO_GROWTH[lang] in tmpl and len(NO_CHANGE_RE[lang].findall(text)) > len(NO_CHANGE_RE[lang].findall(tmpl)):
+        errs.append("'not grown' rewritten as 'no change'")
     for b in BANNED:
         if re.search(b, text, re.IGNORECASE):
             errs.append(f"banned phrase: {b}")
@@ -115,14 +156,21 @@ SYSTEM_PROMPT = (
     "You rewrite a lung cancer screening result for a patient. You may ONLY rephrase the DRAFT to be warmer and "
     "clearer. Do not add, remove or change any finding, number, size, count, category, probability or follow-up "
     "interval. Do not diagnose, do not say cancer is present or absent. Keep 'Lung-RADS <category>' verbatim. "
+    "Do not describe nodule type (solid, part-solid, ground-glass) unless the DRAFT does. If the DRAFT says nodules "
+    "have not grown, say exactly that; do not call them unchanged or stable. "
     "Reply with the rewritten text only, in the same language as the DRAFT."
 )
 
 
 def build_messages(rep: dict, lang: str) -> list[dict]:
+    nods = []
+    for n in _shown_nodules(rep):  # 被排除（判為誤報等）的結節不給 LLM，避免它把顆數「修正」回去
+        f = {"diameter_mm": n["diameter_mm"]}
+        if n.get("type_source", "assumed") != "assumed":  # 型態只是假設時不告訴 LLM，免得寫成「實性結節」
+            f["nodule_type"] = n["nodule_type"]
+        nods.append(f)
     facts = {"exam_category": rep["exam_category"], "management": rep["management"][lang],
-             "nodules": [{k: n[k] for k in ("nodule_id", "diameter_mm", "nodule_type")}
-                         for n in rep["inputs"]["nodules"]]}
+             "nodule_count": len(nods), "nodules": nods}
     user = f"FACTS (read-only):\n{json.dumps(facts, ensure_ascii=False)}\n\nDRAFT:\n{template_text(rep, lang)}"
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
 

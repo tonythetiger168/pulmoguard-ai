@@ -72,10 +72,14 @@ def build_report(study: Study, malignancy_review: float = 0.5) -> dict:
                     f"結節 {n.nodule_id}：可能為新出現（配對信心低{near_zh}），請人工對照前次影像；僅依大小分級。",
                     srcs))
             elif n.is_new:
-                findings.append(Sentence(
-                    f"Nodule {n.nodule_id}: new since the prior exam ({n.days_since_prior:.0f} days ago).",
-                    f"結節 {n.nodule_id}：前次檢查（{n.days_since_prior:.0f} 天前）未見，為新出現。",
-                    [f"{p}.is_new", f"{p}.days_since_prior"]))
+                if n.days_since_prior is not None:
+                    findings.append(Sentence(
+                        f"Nodule {n.nodule_id}: new since the prior exam ({n.days_since_prior:.0f} days ago).",
+                        f"結節 {n.nodule_id}：前次檢查（{n.days_since_prior:.0f} 天前）未見，為新出現。",
+                        [f"{p}.is_new", f"{p}.days_since_prior"]))
+                else:  # tracks.csv 有時沒有間隔天數（新結節沒有前次配對）；之前這裡會 TypeError
+                    findings.append(Sentence(f"Nodule {n.nodule_id}: new since the prior exam.",
+                                             f"結節 {n.nodule_id}：前次檢查未見，為新出現。", [f"{p}.is_new"]))
                 if n.diameter_mm >= 6:
                     findings.append(Sentence(
                         f"Nodule {n.nodule_id}: new nodule of {n.diameter_mm:.1f} mm; verify on the prior images, "
