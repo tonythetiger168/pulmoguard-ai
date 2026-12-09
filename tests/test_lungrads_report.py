@@ -223,3 +223,54 @@ def test_large_nodule_filter_excludes_size_only():
     # 增大事件仍然計入
     grow = fu(20.0, 17.0, large_real=False)
     assert build_report(Study(study_id="g", baseline=False, nodules=[grow]))["exam_category"] == "4B"
+
+
+# --- 2026-12 LLM 潤稿實測後補的守門（NLST 50 份 × MedGemma 2 / Gemma 4 / HeliosLM） ---
+
+def make_rep_3_4b():
+    nods = [Nodule(nodule_id=i, center_mm=(0.0, 0.0, float(i)), diameter_mm=d, diameter_source="detector_box",
+                   det_prob=0.9) for i, d in enumerate((18.2, 6.0, 5.0), start=1)]
+    return build_report(Study(study_id="s3", nodules=nods))
+
+
+def test_guard_catches_count_change_hidden_by_category_digit():
+    rep = make_rep_3_4b()
+    assert rep["exam_category"] == "4B"
+    bad = "這次在肺部發現了 4 個小結節，最大的約 18.2 mm，屬於 Lung-RADS 4B。"
+    assert any("nodule count" in e for e in guard(bad, rep, "zh"))
+    assert any("nodule count" in e for e in guard(
+        "This scan found 4 small spots in your lungs; the largest is 18.2 mm. Lung-RADS 4B.", rep, "en"))
+    ok = "這次在肺部發現了 3 個小結節，最大的約 18.2 mm，屬於 Lung-RADS 4B。"
+    assert not any("nodule count" in e for e in guard(ok, rep, "zh"))
+
+
+def test_guard_rejects_assumed_type_as_solid():
+    rep = make_rep_3_4b()
+    errs = guard("這次發現 3 顆實性結節，最大的約 18.2 mm，屬於 Lung-RADS 4B。", rep, "zh")
+    assert any("type" in e for e in errs)
+
+
+def test_guard_rejects_not_grown_as_unchanged():
+    rep = make_rep()
+    rep["baseline"] = False
+    rep["inputs"]["nodules"][0].update(comparable=True, is_new=False, prior_diameter_mm=9.0)
+    from src.report.patient import template_text
+    assert "沒有變大" in template_text(rep, "zh")
+    errs = guard("和上次相比，可比對的結節大小沒有變化。屬於 Lung-RADS 4A，約 9.0 mm。", rep, "zh")
+    assert any("not grown" in e for e in errs)
+    assert guard(template_text(rep, "en"), rep, "en") == []
+
+
+def test_llm_facts_skip_excluded_nodules_and_assumed_type():
+    from src.report.patient import build_messages
+    rep = make_rep_3_4b()
+    rep["nodule_assessments"][2]["excluded"] = True
+    facts = json.loads(build_messages(rep, "zh")[1]["content"].split("FACTS (read-only):\n")[1].split("\n\nDRAFT")[0])
+    assert facts["nodule_count"] == 2 and len(facts["nodules"]) == 2
+    assert all("nodule_type" not in n for n in facts["nodules"])
+
+
+def test_new_nodule_without_interval_does_not_crash():
+    n = nod(7.0, comparable=True, is_new=True, new_confident=True, days_since_prior=None)
+    rep = build_report(Study(study_id="n", nodules=[n], baseline=False, exam_index=1))
+    assert any("新出現" in f["zh"] for f in rep["findings"])
