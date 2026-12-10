@@ -6,6 +6,25 @@
 
 ---
 
+## Demo：AI 如何在 LDCT 找出肺結節
+
+![PulmoGuard AI 肺結節偵測示範](docs/demo/Demo.gif)
+
+公開、已去識別化的 LIDC-IDRI-0001（TCIA / NCI IDC，CC BY 3.0）逐張捲動軸切面 → MONAI 偵測器框出結節 →
+LIDC nnU-Net 描出輪廓並量長徑與體積 → LUNA25 五折集成給惡性風險分數 → Lung-RADS v2022 規則引擎分級。
+畫面上每個框與數字都來自一次真實推論（雲端 CPU，偵測約 4 分鐘），不是手畫的。
+高畫質版：[docs/demo/Demo.mp4](docs/demo/Demo.mp4)（28 秒，1280×720）。
+
+注意：此病例屬於 LUNA16 / LIDC，模型訓練時可能看過，所以這是流程示範，不是效能證明。**研究示範，不可用於臨床。**
+
+重做一次（需要 ffmpeg 與 `scripts/fetch_agent_models.sh` 下載的權重；`analyze` 指令在智能體 PR #15）：
+
+```bash
+python -m scripts.download_idc --collection lidc_idri --out data/lidc_demo --limit 1
+python -m scripts.pulmoguard_agent analyze --scan data/lidc_demo/LIDC-IDRI-0001/<study>/<series> --out runs/agent/demo
+python -m scripts.make_demo_video --case runs/agent/demo --out docs/demo --source "LIDC-IDRI-0001 (TCIA / NCI IDC, CC BY 3.0)"
+```
+
 ## 為什麼是 PulmoGuard？
 
 | 全球現況 | PulmoGuard 的差異化 |
