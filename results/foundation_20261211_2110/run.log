@@ -100,3 +100,104 @@ sybil done: 828 scans in 13.5 min
 4y n=788 events=152 sybil15 0.730 | single 0.668 | current 0.665 | longit 0.658 | sybil15+current 0.718
 5y n=636 events=198 sybil15 0.710 | single 0.649 | current 0.709 | longit 0.707 | sybil15+current 0.737
 6y n=445 events=224 sybil15 0.716 | single 0.647 | current 0.832 | longit 0.826 | sybil15+current 0.818
+results pushed (sybil-1.5 done): https://github.com/tonythetiger168/pulmoguard-ai/tree/pilot-results/results/foundation_20261211_2110
+== C) Pillar-0 ChestCT nodule features on LUNA25 ==
+{"columns": ["PatientID", "SeriesInstanceUID", "StudyDate", "CoordX", "CoordY", "CoordZ", "LesionID", "AnnotationID", "NoduleID", "label", "Age_at_StudyDate", "Gender"], "nodules": 6163, "series": 4069, "series_in_idc": 4069}
+/workspace/pillar/.venv/lib/python3.10/site-packages/kornia/feature/lightglue.py:44: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+/workspace/pillar/.venv/lib/python3.10/site-packages/wandb/apis/public.py:3080: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+Loading YalaLab/Pillar0-ChestCT with revision main from HuggingFace
+2026-12-11 21:28:45,992 - Loading model from HuggingFace
+2026-12-11 21:28:47,877 - Model loaded successfully on device: cuda
+2026-12-11 21:28:47,877 - Initialized MultimodalAtlas on device: cuda
+activ (1, 1152, 32, 32, 64) pooled (1, 1152)
+nodule: 1 series, 1.7 s/series
+nodule: 2 series, 1.1 s/series
+nodule: 3 series, 1.1 s/series
+nodule: 50 series, 1.0 s/series
+nodule: 100 series, 1.0 s/series
+nodule: 150 series, 1.1 s/series
+nodule: 200 series, 1.1 s/series
+nodule: 250 series, 1.1 s/series
+nodule: 300 series, 1.0 s/series
+nodule: 350 series, 1.0 s/series
+nodule: 400 series, 1.0 s/series
+nodule: 450 series, 1.0 s/series
+  nodule features failed for 1.2.840.113654.2.55.98505665653010872320817107881049787996: ValueError: could not broadcast input array from shape (0,232,149) into shape (198,232,149)
+nodule: 500 series, 1.0 s/series
+nodule: 550 series, 1.0 s/series
+nodule: 600 series, 1.0 s/series
+nodule: 650 series, 0.9 s/series
+nodule: 700 series, 0.9 s/series
+nodule: 750 series, 0.9 s/series
+nodule: 800 series, 0.9 s/series
+nodule: 850 series, 0.9 s/series
+nodule: 900 series, 0.9 s/series
+nodule: 950 series, 0.9 s/series
+nodule: 1000 series, 0.9 s/series
+nodule: 1050 series, 0.9 s/series
+nodule: 1100 series, 0.9 s/series
+nodule: 1150 series, 0.9 s/series
+nodule: 1200 series, 0.9 s/series
+nodule: 1250 series, 0.9 s/series
+nodule: 1300 series, 0.9 s/series
+nodule: 1350 series, 0.9 s/series
+nodule: 1400 series, 0.9 s/series
+nodule: 1450 series, 0.9 s/series
+nodule: 1500 series, 0.9 s/series
+nodule: 1550 series, 0.9 s/series
+nodule: 1600 series, 0.9 s/series
+nodule: 1650 series, 0.9 s/series
+nodule: 1700 series, 0.9 s/series
+nodule: 1750 series, 1.0 s/series
+nodule: 1800 series, 1.0 s/series
+nodule: 1850 series, 1.0 s/series
+nodule: 1900 series, 1.0 s/series
+nodule: 1950 series, 1.0 s/series
+nodule: 2000 series, 1.0 s/series
+nodule: 2050 series, 1.0 s/series
+nodule: 2100 series, 1.0 s/series
+nodule: 2150 series, 1.0 s/series
+nodule: 2200 series, 1.0 s/series
+nodule: 2250 series, 1.0 s/series
+nodule: 2300 series, 1.0 s/series
+nodule: 2350 series, 1.0 s/series
+nodule: 2400 series, 1.0 s/series
+nodule: 2450 series, 1.0 s/series
+  nodule features failed for 1.2.840.113654.2.55.255913425439289982265828180998055203083: ValueError: could not broadcast input array from shape (0,200,196) into shape (204,200,196)
+nodule: 2500 series, 1.0 s/series
+nodule: 2550 series, 1.0 s/series
+nodule: 2600 series, 1.0 s/series
+nodule: 2650 series, 1.0 s/series
+nodule: 2700 series, 1.0 s/series
+nodule: 2750 series, 1.1 s/series
+nodule: 2800 series, 1.1 s/series
+nodule: 2850 series, 1.1 s/series
+nodule: 2900 series, 1.1 s/series
+nodule: 2950 series, 1.1 s/series
+nodule: 3000 series, 1.0 s/series
+nodule: 3050 series, 1.0 s/series
+nodule: 3100 series, 1.0 s/series
+nodule: 3150 series, 1.0 s/series
+nodule: 3200 series, 1.0 s/series
+nodule: 3250 series, 1.0 s/series
+nodule: 3300 series, 1.0 s/series
+nodule: 3350 series, 1.0 s/series
+nodule: 3400 series, 1.0 s/series
+nodule: 3450 series, 1.0 s/series
+nodule: 3500 series, 1.0 s/series
+nodule: 3550 series, 1.0 s/series
+nodule: 3600 series, 1.0 s/series
+nodule: 3650 series, 1.0 s/series
+nodule: 3700 series, 1.0 s/series
+nodule: 3750 series, 1.0 s/series
+nodule: 3800 series, 1.0 s/series
+nodule: 3850 series, 1.0 s/series
+nodule: 3900 series, 1.0 s/series
+nodule: 3950 series, 1.0 s/series
+nodule: 4000 series, 1.0 s/series
+nodule: 4050 series, 1.0 s/series
+nodule features: 6159 nodules -> /workspace/runs/foundation/pillar/feats.npz
+
+[4069/4069] prepared, 0 errors
