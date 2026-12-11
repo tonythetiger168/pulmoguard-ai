@@ -1,1 +1,66 @@
 preflight ok
+results pushed (started): https://github.com/tonythetiger168/pulmoguard-ai/tree/pilot-results/results/foundation_20261211_2058
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+httpcore 1.0.7 requires h11<0.15,>=0.13, but you have h11 0.16.0 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
+cpus=7 prepare_workers=5 smoke=1
+== 0/3 Hugging Face gated access ==
+HF access ok: YalaLab/Pillar0-ChestCT
+HF access ok: YalaLab/Pillar0-Sybil-1.5
+== pillar-finetune environment ==
+pillar-finetune 47506d5
+downloading uv 0.13.14 x86_64-unknown-linux-gnu
+flash_attn True pillar env torch 2.8.0+cu128 True
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Downloading 'rve-example/metadata.json' to '/workspace/sybil_ckpt/.cache/huggingface/download/rve-example/6DxqzIdjuqb-SOz6KVHBYU3UQEk=.1e6ae9202dbbb7fd7305cf76e1a8dd2ab3e98ac7.incomplete'
+Downloading 'README.md' to '/workspace/sybil_ckpt/.cache/huggingface/download/Xn7B-BWUGOee2Y6hCZtEhtFu4BE=.521dcd488e4bd731ae0eee55da44136547e5bd23.incomplete'
+Downloading 'rve-example/volume.mp4' to '/workspace/sybil_ckpt/.cache/huggingface/download/rve-example/wcv5xPjWcP8ZdbhbQslg16qWhl0=.4b6287495ff393ced0a8153941176457bfcdab33c904dc63cfd4cf447b548d82.incomplete'
+Downloading 'seed2/epoch=2.ckpt' to '/workspace/sybil_ckpt/.cache/huggingface/download/seed2/swXvIgYiVXx_M6xcRBy2QL4TN78=.f9f32fb517c0b00f36b25256f988a973dbb470e0a17dc3d2a620a08c0295af1e.incomplete'
+Downloading 'seed1/epoch=2.ckpt' to '/workspace/sybil_ckpt/.cache/huggingface/download/seed1/swXvIgYiVXx_M6xcRBy2QL4TN78=.0bcf06f3a181d487dc3891319065f657f99578dde33db55b556da534a182c26c.incomplete'
+Downloading '.gitattributes' to '/workspace/sybil_ckpt/.cache/huggingface/download/wPaCkH-WbT7GsmxMKKrNZTV4nSM=.0179d66f0eec983dd91072e3af88c8de65f3aae6.incomplete'
+Download complete. Moving file to /workspace/sybil_ckpt/README.md
+Download complete. Moving file to /workspace/sybil_ckpt/rve-example/metadata.json
+Download complete. Moving file to /workspace/sybil_ckpt/.gitattributes
+Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  3.31it/s]Download complete. Moving file to /workspace/sybil_ckpt/rve-example/volume.mp4
+Fetching 7 files:  57%|█████▋    | 4/7 [00:00<00:00,  5.10it/s]Download complete. Moving file to /workspace/sybil_ckpt/seed1/epoch=2.ckpt
+Fetching 7 files:  86%|████████▌ | 6/7 [00:12<00:02,  2.72s/it]Download complete. Moving file to /workspace/sybil_ckpt/seed2/epoch=2.ckpt
+Fetching 7 files: 100%|██████████| 7/7 [00:15<00:00,  2.67s/it]Fetching 7 files: 100%|██████████| 7/7 [00:15<00:00,  2.19s/it]
+== A) LUNA25 blocks + CT-FM (background) ==
+smoke run: CT-FM skipped (its forward pass was checked on CPU)
+== B) Sybil-1.5 on the Google NLST test split ==
+sheet 'test_set_results.csv_DEDUPED': (6715, 23), columns ['Unnamed: 0.1', 'Unnamed: 0', 'cancer_in_1', 'cancer_in_2', 'cancer_in_3', 'cancer_in_3.1', 'cancer_size', 'study_yr', 'nlst', 'nlst_with_prior', 'biop', 'invas']
+Google test split: sheet 'test_set_results.csv_DEDUPED' column 'patient_id', 2347 patients
+{"cohort_patients_not_in_luna25": 2281, "google_test_patients": 2347, "selected_patients": 3, "selected_scans": 6, "patients_with_cancer_6y": 2}
+/workspace/pillar/.venv/lib/python3.10/site-packages/kornia/feature/lightglue.py:44: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+/workspace/pillar/.venv/lib/python3.10/site-packages/wandb/apis/public.py:3080: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+Loading YalaLab/Pillar0-ChestCT with revision main from HuggingFace
+2026-12-11 21:04:12,507 - Loading model from HuggingFace
+2026-12-11 21:04:18,141 - Model loaded successfully on device: cuda
+2026-12-11 21:04:18,142 - Initialized MultimodalAtlas on device: cuda
+seed0: 1584 tensors, missing 0 [], unexpected 0 []
+Loading YalaLab/Pillar0-ChestCT with revision main from HuggingFace
+2026-12-11 21:04:19,436 - Loading model from HuggingFace
+2026-12-11 21:04:20,162 - Model loaded successfully on device: cuda
+2026-12-11 21:04:20,162 - Initialized MultimodalAtlas on device: cuda
+seed1: 1584 tensors, missing 0 [], unexpected 0 []
+Loading YalaLab/Pillar0-ChestCT with revision main from HuggingFace
+2026-12-11 21:04:21,342 - Loading model from HuggingFace
+2026-12-11 21:04:22,065 - Model loaded successfully on device: cuda
+2026-12-11 21:04:22,065 - Initialized MultimodalAtlas on device: cuda
+seed2: 1584 tensors, missing 0 [], unexpected 0 []
+sybil: 1 scans, 1.1 s/scan, last ok
+sybil: 2 scans, 1.0 s/scan, last ok
+sybil: 3 scans, 0.9 s/scan, last ok
+sybil done: 6 scans in 0.1 min
+
+[6/6] prepared, 0 errors
+5y n=5 events=1 sybil15 0.750 | single 0.750 | current 1.000 | longit 0.750 | sybil15+current 1.000
+6y n=4 events=3 sybil15 1.000 | single 0.667 | current 1.000 | longit 1.000 | sybil15+current 1.000

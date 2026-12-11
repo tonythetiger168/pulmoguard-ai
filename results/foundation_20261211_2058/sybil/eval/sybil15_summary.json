@@ -1,0 +1,139 @@
+{
+  "scans_scored": 6,
+  "scans_matched": 6,
+  "patients": 3,
+  "horizons": {
+    "5y": {
+      "sybil15": {
+        "auc": 0.75,
+        "ci": [
+          0.0,
+          0.8
+        ],
+        "diff_vs_current": -0.25,
+        "diff_vs_current_ci": [
+          -1.0,
+          -0.19999999999999996
+        ]
+      },
+      "single": {
+        "auc": 0.75,
+        "ci": [
+          0.0,
+          0.8
+        ],
+        "diff_vs_current": -0.25,
+        "diff_vs_current_ci": [
+          -1.0,
+          -0.19999999999999996
+        ]
+      },
+      "current": {
+        "auc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "longit": {
+        "auc": 0.75,
+        "ci": [
+          0.33333333333333337,
+          1.0
+        ],
+        "diff_vs_current": -0.25,
+        "diff_vs_current_ci": [
+          -0.6666666666666666,
+          0.0
+        ]
+      },
+      "sybil15+current": {
+        "auc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "diff_vs_current": 0.0,
+        "diff_vs_current_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "n": 5,
+      "events": 1,
+      "exam0_only": {
+        "sybil15": NaN,
+        "single": NaN,
+        "current": NaN,
+        "longit": NaN,
+        "sybil15+current": NaN
+      }
+    },
+    "6y": {
+      "sybil15": {
+        "auc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "diff_vs_current": 0.0,
+        "diff_vs_current_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "single": {
+        "auc": 0.6666666666666666,
+        "ci": [
+          0.0,
+          1.0
+        ],
+        "diff_vs_current": -0.33333333333333337,
+        "diff_vs_current_ci": [
+          -1.0,
+          0.0
+        ]
+      },
+      "current": {
+        "auc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "longit": {
+        "auc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "diff_vs_current": 0.0,
+        "diff_vs_current_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "sybil15+current": {
+        "auc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "diff_vs_current": 0.0,
+        "diff_vs_current_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "n": 4,
+      "events": 3,
+      "exam0_only": {
+        "sybil15": NaN,
+        "single": NaN,
+        "current": NaN,
+        "longit": NaN,
+        "sybil15+current": NaN
+      }
+    }
+  }
+}
