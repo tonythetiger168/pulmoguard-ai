@@ -46,7 +46,6 @@ def rave_volume(arr: np.ndarray) -> np.ndarray:
         s = (z - SIZE) // 2
         arr = arr[s:s + SIZE]
     pad_val = float(arr.min())
-    out = []
     for ax in (1, 2):
         n = arr.shape[ax]
         if n > SIZE:
@@ -65,8 +64,8 @@ def rave_volume(arr: np.ndarray) -> np.ndarray:
 def centred_crop(arr: np.ndarray, centre_zyx, fill: float = -1024.0) -> np.ndarray:
     out = np.full((SIZE,) * 3, fill, dtype=np.float32)
     lo = [int(round(c)) - SIZE // 2 for c in centre_zyx]
-    src = tuple(slice(max(0, l), min(n, l + SIZE)) for l, n in zip(lo, arr.shape))
-    dst = tuple(slice(s.start - l, s.stop - l) for s, l in zip(src, lo))
+    src = tuple(slice(max(0, a), min(n, a + SIZE)) for a, n in zip(lo, arr.shape))
+    dst = tuple(slice(s.start - a, s.stop - a) for s, a in zip(src, lo))
     out[dst] = arr[src]
     return out
 

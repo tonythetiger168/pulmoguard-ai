@@ -49,7 +49,8 @@ def boot(y, preds: dict, groups, n=1000, seed=0, base=None):
             res[k].append(a[k])
         for k in diff:
             diff[k].append(a[k] - a[base])
-    ci = lambda v: [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))] if v else [None, None]
+    def ci(v):
+        return [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))] if v else [None, None]
     out = {k: {"auc": auc(y, p), "ci": ci(res[k])} for k, p in preds.items()}
     for k, v in diff.items():
         out[k][f"diff_vs_{base}"] = float(out[k]["auc"] - out[base]["auc"])
