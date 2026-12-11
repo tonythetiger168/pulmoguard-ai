@@ -113,14 +113,21 @@ curl -LsSf https://astral.sh/uv/install.sh | sh >/dev/null && export PATH="$HOME
 
 echo "== A) LUNA25 blocks + CT-FM (background) =="
 mkdir -p "$L25"
-(
-  bash scripts/download_luna25.sh "$L25"
-  if [ -n "$SMOKE" ]; then EXTRA="--limit 200 --epochs 1 --folds 2"; else EXTRA=""; fi
-  # shellcheck disable=SC2086
-  python -m scripts.train_luna25 --arch ctfm --lr 1e-4 --batch_size 32 --out "$RUN/ctfm" \
-    --csv "$L25/LUNA25_Public_Training_Development_Data.csv" --blocks "$L25/nodule_blocks" $EXTRA
-) > "$RUN/ctfm.log" 2>&1 & CTFM_PID=$!
-BG_PIDS="$CTFM_PID"
+wget -q -O "$L25/LUNA25_Public_Training_Development_Data.csv" \
+  "https://zenodo.org/records/14673658/files/LUNA25_Public_Training_Development_Data.csv?download=1"
+CTFM_PID=""
+if [ -z "$SMOKE" ] || [ "${CTFM_SMOKE:-0}" = "1" ]; then
+  (
+    bash scripts/download_luna25.sh "$L25"
+    if [ -n "$SMOKE" ]; then EXTRA="--limit 200 --epochs 1 --folds 2"; else EXTRA=""; fi
+    # shellcheck disable=SC2086
+    python -m scripts.train_luna25 --arch ctfm --lr 1e-4 --batch_size 32 --out "$RUN/ctfm" \
+      --csv "$L25/LUNA25_Public_Training_Development_Data.csv" --blocks "$L25/nodule_blocks" $EXTRA
+  ) > "$RUN/ctfm.log" 2>&1 & CTFM_PID=$!
+  BG_PIDS="$CTFM_PID"
+else
+  echo "smoke run: CT-FM skipped (its forward pass was checked on CPU)"
+fi
 
 echo "== B) Sybil-1.5 on the Google NLST test split =="
 mkdir -p "$RUN/sybil"
@@ -143,7 +150,6 @@ push_results "sybil-1.5 done"
 echo "== C) Pillar-0 ChestCT nodule features on LUNA25 =="
 mkdir -p "$RUN/pillar"
 L25CSV=$RUN/pillar/luna25.csv
-until [ -f "$L25/LUNA25_Public_Training_Development_Data.csv" ]; do sleep 30; done
 cp "$L25/LUNA25_Public_Training_Development_Data.csv" "$L25CSV"
 python - "$L25CSV" "$RUN/pillar/l25_series_check.json" ${SMOKE:+12} <<'PY'
 import json, sys, pandas as pd
@@ -169,7 +175,7 @@ wait "$LPREP" || echo "luna25 prepare exited non-zero"; tail -2 "$RUN/pillar/pre
 push_results "pillar-0 features done"
 
 echo "== waiting for CT-FM =="
-wait "$CTFM_PID" && echo "CT-FM done" || echo "CT-FM failed"; tail -25 "$RUN/ctfm.log"
+if [ -n "$CTFM_PID" ]; then wait "$CTFM_PID" && echo "CT-FM done" || echo "CT-FM failed"; tail -25 "$RUN/ctfm.log"; fi
 REF="r18=$PR/luna25_20261103_0849/oof_predictions.csv mn18=$PR/luna25_20261103_1724/medicalnet18/oof_predictions.csv"
 [ -f "$RUN/ctfm/oof_predictions.csv" ] && [ -z "$SMOKE" ] && REF="$REF ctfm=$RUN/ctfm/oof_predictions.csv"
 # shellcheck disable=SC2086
