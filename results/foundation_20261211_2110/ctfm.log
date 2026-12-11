@@ -272,3 +272,67 @@ fold 2: early stop at epoch 15
 fold 2: test AUC 0.8969
 fold 3: train 4226 (mal 381) | val 704 (mal 63) | test 1233 (mal 111)
 CT-FM weights: 161 tensors, missing 0, unexpected 0
+fold 3 epoch 000 | loss 2.1876 | val AUC 0.7656 | 59s
+fold 3 epoch 001 | loss 0.9895 | val AUC 0.8465 | 114s
+fold 3 epoch 002 | loss 1.0942 | val AUC 0.8433 | 172s
+fold 3 epoch 003 | loss 0.7166 | val AUC 0.8551 | 218s
+fold 3 epoch 004 | loss 0.7092 | val AUC 0.8445 | 258s
+fold 3 epoch 005 | loss 0.6158 | val AUC 0.8476 | 298s
+fold 3 epoch 006 | loss 0.5224 | val AUC 0.8723 | 338s
+fold 3 epoch 007 | loss 0.4663 | val AUC 0.8540 | 377s
+fold 3 epoch 008 | loss 0.5369 | val AUC 0.8623 | 417s
+fold 3 epoch 009 | loss 0.5078 | val AUC 0.8329 | 457s
+fold 3 epoch 010 | loss 0.4086 | val AUC 0.8479 | 497s
+fold 3 epoch 011 | loss 0.3690 | val AUC 0.8590 | 537s
+fold 3 epoch 012 | loss 0.3848 | val AUC 0.8593 | 576s
+fold 3 epoch 013 | loss 0.2953 | val AUC 0.8474 | 616s
+fold 3 epoch 014 | loss 0.2854 | val AUC 0.8572 | 656s
+fold 3: early stop at epoch 14
+fold 3: test AUC 0.8625
+fold 4: train 4226 (mal 380) | val 705 (mal 64) | test 1232 (mal 111)
+CT-FM weights: 161 tensors, missing 0, unexpected 0
+fold 4 epoch 000 | loss 2.1888 | val AUC 0.8182 | 40s
+fold 4 epoch 001 | loss 1.2270 | val AUC 0.8479 | 81s
+fold 4 epoch 002 | loss 0.9572 | val AUC 0.9022 | 121s
+fold 4 epoch 003 | loss 0.7790 | val AUC 0.9013 | 161s
+fold 4 epoch 004 | loss 0.8235 | val AUC 0.9254 | 200s
+fold 4 epoch 005 | loss 0.6507 | val AUC 0.8996 | 241s
+fold 4 epoch 006 | loss 0.6377 | val AUC 0.9060 | 280s
+fold 4 epoch 007 | loss 0.5509 | val AUC 0.9070 | 320s
+fold 4 epoch 008 | loss 0.4784 | val AUC 0.9112 | 360s
+fold 4 epoch 009 | loss 0.5084 | val AUC 0.9117 | 400s
+fold 4 epoch 010 | loss 0.4293 | val AUC 0.9284 | 440s
+fold 4 epoch 011 | loss 0.3903 | val AUC 0.9067 | 480s
+fold 4 epoch 012 | loss 0.3904 | val AUC 0.9038 | 520s
+fold 4 epoch 013 | loss 0.3821 | val AUC 0.9256 | 559s
+fold 4 epoch 014 | loss 0.3280 | val AUC 0.9050 | 599s
+fold 4 epoch 015 | loss 0.3706 | val AUC 0.9003 | 639s
+fold 4 epoch 016 | loss 0.2982 | val AUC 0.9116 | 678s
+fold 4 epoch 017 | loss 0.2603 | val AUC 0.9270 | 718s
+fold 4 epoch 018 | loss 0.2585 | val AUC 0.8980 | 758s
+fold 4: early stop at epoch 18
+fold 4: test AUC 0.9004
+{
+  "task": "LUNA25 nodule malignancy (benign vs malignant), patient-level CV",
+  "model": "CT-FM SegResNet encoder (pretrained, 148k IDC CTs, Apache-2.0) + linear head, 64^3 patch, 50 mm FOV, lr 0.0001",
+  "arch": "ctfm",
+  "n_nodules": 6163,
+  "n_malignant": 555,
+  "oof_auc": 0.8701542840986493,
+  "oof_auc_95ci": [
+    0.8565508598772474,
+    0.8827417106915681
+  ],
+  "oof_auc_tta": 0.8766175412216781,
+  "oof_auc_tta_95ci": [
+    0.863173599373546,
+    0.8899928360376524
+  ],
+  "oof_average_precision": 0.39353579718995946,
+  "fold_auc_mean": 0.8898564361228999,
+  "fold_auc_std": 0.014953743279365106,
+  "wall_hours": 1.103,
+  "device": "cuda",
+  "gpu": "NVIDIA A40",
+  "licence_note": "LUNA25 labels are CC BY-NC 4.0: research use only, not for commercial product training"
+}

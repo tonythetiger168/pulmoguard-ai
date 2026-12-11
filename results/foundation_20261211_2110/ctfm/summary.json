@@ -1,0 +1,66 @@
+{
+  "task": "LUNA25 nodule malignancy (benign vs malignant), patient-level CV",
+  "model": "CT-FM SegResNet encoder (pretrained, 148k IDC CTs, Apache-2.0) + linear head, 64^3 patch, 50 mm FOV, lr 0.0001",
+  "arch": "ctfm",
+  "n_nodules": 6163,
+  "n_malignant": 555,
+  "oof_auc": 0.8701542840986493,
+  "oof_auc_95ci": [
+    0.8565508598772474,
+    0.8827417106915681
+  ],
+  "oof_auc_tta": 0.8766175412216781,
+  "oof_auc_tta_95ci": [
+    0.863173599373546,
+    0.8899928360376524
+  ],
+  "oof_average_precision": 0.39353579718995946,
+  "fold_auc_mean": 0.8898564361228999,
+  "fold_auc_std": 0.014953743279365106,
+  "per_fold": [
+    {
+      "fold": 0,
+      "test_auc": 0.885761429879077,
+      "test_auc_tta": 0.8909524497759792,
+      "best_val_auc": 0.9089557332293292,
+      "epochs_run": 11,
+      "minutes": 11.9
+    },
+    {
+      "fold": 1,
+      "test_auc": 0.9037111978288448,
+      "test_auc_tta": 0.907549260490437,
+      "best_val_auc": 0.8841220315479287,
+      "epochs_run": 13,
+      "minutes": 13.7
+    },
+    {
+      "fold": 2,
+      "test_auc": 0.8968986828041244,
+      "test_auc_tta": 0.9048790092501066,
+      "best_val_auc": 0.8907834438377535,
+      "epochs_run": 16,
+      "minutes": 15.8
+    },
+    {
+      "fold": 3,
+      "test_auc": 0.8625002007354948,
+      "test_auc_tta": 0.8684058389940742,
+      "best_val_auc": 0.8722729861575416,
+      "epochs_run": 15,
+      "minutes": 11.3
+    },
+    {
+      "fold": 4,
+      "test_auc": 0.9004106693669583,
+      "test_auc_tta": 0.9113404215991192,
+      "best_val_auc": 0.9283590093603744,
+      "epochs_run": 19,
+      "minutes": 13.0
+    }
+  ],
+  "wall_hours": 1.103,
+  "device": "cuda",
+  "gpu": "NVIDIA A40",
+  "licence_note": "LUNA25 labels are CC BY-NC 4.0: research use only, not for commercial product training"
+}

@@ -201,3 +201,48 @@ nodule: 4050 series, 1.0 s/series
 nodule features: 6159 nodules -> /workspace/runs/foundation/pillar/feats.npz
 
 [4069/4069] prepared, 0 errors
+results pushed (pillar-0 features done): https://github.com/tonythetiger168/pulmoguard-ai/tree/pilot-results/results/foundation_20261211_2110
+== waiting for CT-FM ==
+CT-FM done
+fold 4: test AUC 0.9004
+{
+  "task": "LUNA25 nodule malignancy (benign vs malignant), patient-level CV",
+  "model": "CT-FM SegResNet encoder (pretrained, 148k IDC CTs, Apache-2.0) + linear head, 64^3 patch, 50 mm FOV, lr 0.0001",
+  "arch": "ctfm",
+  "n_nodules": 6163,
+  "n_malignant": 555,
+  "oof_auc": 0.8701542840986493,
+  "oof_auc_95ci": [
+    0.8565508598772474,
+    0.8827417106915681
+  ],
+  "oof_auc_tta": 0.8766175412216781,
+  "oof_auc_tta_95ci": [
+    0.863173599373546,
+    0.8899928360376524
+  ],
+  "oof_average_precision": 0.39353579718995946,
+  "fold_auc_mean": 0.8898564361228999,
+  "fold_auc_std": 0.014953743279365106,
+  "wall_hours": 1.103,
+  "device": "cuda",
+  "gpu": "NVIDIA A40",
+  "licence_note": "LUNA25 labels are CC BY-NC 4.0: research use only, not for commercial product training"
+}
+pillar0 centre: OOF AUC 0.8573
+pillar0 context: OOF AUC 0.8541
+pillar0 pooled: OOF AUC 0.8557
+pillar0 centre+context+pooled: OOF AUC 0.8618
+pillar0_centre               AUC 0.8573 CI [0.8352981569659131, 0.8779894083294] diff -0.0178 [-0.034959307302528955, -0.0006025085024558615]
+pillar0_context              AUC 0.8541 CI [0.8311779967638975, 0.8759881620716633] diff -0.0210 [-0.03938258992811982, -0.002494810551151268]
+pillar0_pooled               AUC 0.8557 CI [0.8366651515238414, 0.8745479929844627] diff -0.0194 [-0.036605697639514274, -0.0022853189150302375]
+pillar0_centre+context+pooled AUC 0.8618 CI [0.8399804985512608, 0.8818479417068004] diff -0.0132 [-0.031720023555476345, 0.0056506940626305895]
+r18                          AUC 0.8654 CI [0.8468052135167827, 0.8832562551152777] diff -0.0097 [-0.01584585964878913, -0.0037566908444319506]
+mn18                         AUC 0.8620 CI [0.8446786963189623, 0.8808107536818152] diff -0.0130 [-0.019528627630562765, -0.0069335762641675415]
+ctfm                         AUC 0.8765 CI [0.8590325424081859, 0.8949537691172753] diff +0.0015 [-0.014962793089808296, 0.017190363889334107]
+current_ens(r18+mn18)        AUC 0.8751 CI [0.8583551311880241, 0.8925136146697359]
+r18+mn18+pillar0             AUC 0.8935 CI [0.8776038289061243, 0.9093435495077757] diff +0.0184 [0.012730655032276512, 0.024668728551686614]
+r18+mn18+ctfm                AUC 0.8907 CI [0.8762368354364147, 0.9059634108330873] diff +0.0157 [0.01022842666690273, 0.02079894235993488]
+r18+mn18+ctfm+pillar0        AUC 0.9005 CI [0.8860396171060555, 0.9150752625635609] diff +0.0254 [0.01840665780391373, 0.03237480438443757]
+all stages done in 113 min
+exit code 0; elapsed 113 min
