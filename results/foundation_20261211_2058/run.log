@@ -82,3 +82,31 @@ nodule: 3 series, 0.7 s/series
 nodule features: 13 nodules -> /workspace/runs/foundation/pillar/feats.npz
 2026-12-11 21:05:52,831 - Successfully downloaded files to /workspace/data/nlst_dcm_j33vsxc6/b00000
 [12/12] prepared, 0 errors
+results pushed (pillar-0 features done): https://github.com/tonythetiger168/pulmoguard-ai/tree/pilot-results/results/foundation_20261211_2058
+== waiting for CT-FM ==
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/pg/scripts/foundation_eval.py", line 173, in <module>
+    main()
+  File "/workspace/pg/scripts/foundation_eval.py", line 169, in main
+    (run_sybil if a.mode == "sybil" else run_probe)(a)
+  File "/workspace/pg/scripts/foundation_eval.py", line 126, in run_probe
+    p, cs = probe_oof(X, y, folds, groups)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pg/scripts/foundation_eval.py", line 104, in probe_oof
+    m.fit(X[tr][itr], y[tr][itr])
+  File "/usr/local/lib/python3.11/dist-packages/sklearn/base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/sklearn/pipeline.py", line 645, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params["fit"])
+  File "/usr/local/lib/python3.11/dist-packages/sklearn/base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/sklearn/linear_model/_logistic.py", line 1501, in fit
+    raise ValueError(
+ValueError: This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(1)
+probe eval failed
+all stages done in 10 min
+exit code 0; elapsed 10 min
