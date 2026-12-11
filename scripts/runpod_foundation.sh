@@ -21,6 +21,7 @@ t0=$(date +%s)
 REPO=${RESULTS_REPO:-tonythetiger168/pulmoguard-ai}
 REMOTE=${RESULTS_REMOTE:-https://github.com/$REPO.git}
 SMOKE=${LIMIT:-}
+BG_PIDS=""
 PILLAR_REF=${PILLAR_REF:-main}
 pipi() { for i in 1 2 3; do pip install -q "$@" && return 0; echo "pip install failed (try $i)"; sleep $((30 * i)); done; return 1; }
 status() { python - "$RUN/status.json" "$1" "$(( ($(date +%s) - t0) / 60 ))" <<'PY'
