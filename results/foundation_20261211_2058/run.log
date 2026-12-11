@@ -64,3 +64,21 @@ sybil done: 6 scans in 0.1 min
 [6/6] prepared, 0 errors
 5y n=5 events=1 sybil15 0.750 | single 0.750 | current 1.000 | longit 0.750 | sybil15+current 1.000
 6y n=4 events=3 sybil15 1.000 | single 0.667 | current 1.000 | longit 1.000 | sybil15+current 1.000
+results pushed (sybil-1.5 done): https://github.com/tonythetiger168/pulmoguard-ai/tree/pilot-results/results/foundation_20261211_2058
+== C) Pillar-0 ChestCT nodule features on LUNA25 ==
+{"columns": ["PatientID", "SeriesInstanceUID", "StudyDate", "CoordX", "CoordY", "CoordZ", "LesionID", "AnnotationID", "NoduleID", "label", "Age_at_StudyDate", "Gender"], "nodules": 6163, "series": 4069, "series_in_idc": 4069}
+/workspace/pillar/.venv/lib/python3.10/site-packages/kornia/feature/lightglue.py:44: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+/workspace/pillar/.venv/lib/python3.10/site-packages/wandb/apis/public.py:3080: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+Loading YalaLab/Pillar0-ChestCT with revision main from HuggingFace
+2026-12-11 21:05:54,406 - Loading model from HuggingFace
+2026-12-11 21:05:56,041 - Model loaded successfully on device: cuda
+2026-12-11 21:05:56,041 - Initialized MultimodalAtlas on device: cuda
+activ (1, 1152, 32, 32, 64) pooled (1, 1152)
+nodule: 1 series, 1.2 s/series
+nodule: 2 series, 0.8 s/series
+nodule: 3 series, 0.7 s/series
+nodule features: 13 nodules -> /workspace/runs/foundation/pillar/feats.npz
+2026-12-11 21:05:52,831 - Successfully downloaded files to /workspace/data/nlst_dcm_j33vsxc6/b00000
+[12/12] prepared, 0 errors

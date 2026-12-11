@@ -1,0 +1,1 @@
+{"columns": ["PatientID", "SeriesInstanceUID", "StudyDate", "CoordX", "CoordY", "CoordZ", "LesionID", "AnnotationID", "NoduleID", "label", "Age_at_StudyDate", "Gender"], "nodules": 6163, "series": 4069, "series_in_idc": 4069}
