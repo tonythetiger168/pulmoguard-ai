@@ -112,7 +112,7 @@ FA_WHL=https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/fla
 (cd "$WS/pillar" && uv sync -q --no-install-package flash-attn \
   && { uv pip install -q "$FA_WHL" || { uv pip install -q setuptools wheel packaging ninja psutil \
        && timeout 1500 uv pip install -q flash-attn==2.8.3 --no-build-isolation; } || echo "flash-attn not installed (continuing)"; })
-(cd "$WS/pillar" && uv run --no-sync python -c "import torch, rve, importlib.util; print('flash_attn', importlib.util.find_spec("flash_attn") is not None, 'pillar env torch', torch.__version__, torch.cuda.is_available())")
+(cd "$WS/pillar" && uv run --no-sync python -c "import torch, rve, importlib.util; print('flash_attn', importlib.util.find_spec('flash_attn') is not None, 'pillar env torch', torch.__version__, torch.cuda.is_available())")
 (cd "$WS/pillar" && uv run --no-sync hf download YalaLab/Pillar0-Sybil-1.5 --local-dir "$WS/sybil_ckpt" >/dev/null)
 
 echo "== A) LUNA25 blocks + CT-FM (background) =="
