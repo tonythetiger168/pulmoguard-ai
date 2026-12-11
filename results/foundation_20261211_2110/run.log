@@ -1,1 +1,102 @@
 preflight ok
+results pushed (started): https://github.com/tonythetiger168/pulmoguard-ai/tree/pilot-results/results/foundation_20261211_2110
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+httpcore 1.0.7 requires h11<0.15,>=0.13, but you have h11 0.16.0 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
+cpus=7 prepare_workers=5 smoke=no
+== 0/3 Hugging Face gated access ==
+HF access ok: YalaLab/Pillar0-ChestCT
+HF access ok: YalaLab/Pillar0-Sybil-1.5
+== pillar-finetune environment ==
+pillar-finetune 47506d5
+downloading uv 0.13.14 x86_64-unknown-linux-gnu
+flash_attn True pillar env torch 2.8.0+cu128 True
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Downloading 'README.md' to '/workspace/sybil_ckpt/.cache/huggingface/download/Xn7B-BWUGOee2Y6hCZtEhtFu4BE=.521dcd488e4bd731ae0eee55da44136547e5bd23.incomplete'
+Downloading 'rve-example/volume.mp4' to '/workspace/sybil_ckpt/.cache/huggingface/download/rve-example/wcv5xPjWcP8ZdbhbQslg16qWhl0=.4b6287495ff393ced0a8153941176457bfcdab33c904dc63cfd4cf447b548d82.incomplete'
+Downloading 'seed2/epoch=2.ckpt' to '/workspace/sybil_ckpt/.cache/huggingface/download/seed2/swXvIgYiVXx_M6xcRBy2QL4TN78=.f9f32fb517c0b00f36b25256f988a973dbb470e0a17dc3d2a620a08c0295af1e.incomplete'
+Download complete. Moving file to /workspace/sybil_ckpt/README.md
+Downloading 'seed1/epoch=2.ckpt' to '/workspace/sybil_ckpt/.cache/huggingface/download/seed1/swXvIgYiVXx_M6xcRBy2QL4TN78=.0bcf06f3a181d487dc3891319065f657f99578dde33db55b556da534a182c26c.incomplete'
+Downloading '.gitattributes' to '/workspace/sybil_ckpt/.cache/huggingface/download/wPaCkH-WbT7GsmxMKKrNZTV4nSM=.0179d66f0eec983dd91072e3af88c8de65f3aae6.incomplete'
+Downloading 'rve-example/metadata.json' to '/workspace/sybil_ckpt/.cache/huggingface/download/rve-example/6DxqzIdjuqb-SOz6KVHBYU3UQEk=.1e6ae9202dbbb7fd7305cf76e1a8dd2ab3e98ac7.incomplete'
+Download complete. Moving file to /workspace/sybil_ckpt/.gitattributes
+Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:02,  2.50it/s]Download complete. Moving file to /workspace/sybil_ckpt/rve-example/metadata.json
+Download complete. Moving file to /workspace/sybil_ckpt/rve-example/volume.mp4
+Fetching 7 files:  57%|█████▋    | 4/7 [00:00<00:00,  5.54it/s]Download complete. Moving file to /workspace/sybil_ckpt/seed2/epoch=2.ckpt
+Download complete. Moving file to /workspace/sybil_ckpt/seed1/epoch=2.ckpt
+Fetching 7 files:  86%|████████▌ | 6/7 [00:05<00:01,  1.24s/it]Fetching 7 files: 100%|██████████| 7/7 [00:05<00:00,  1.17it/s]
+== A) LUNA25 blocks + CT-FM (background) ==
+== B) Sybil-1.5 on the Google NLST test split ==
+sheet 'test_set_results.csv_DEDUPED': (6715, 23), columns ['Unnamed: 0.1', 'Unnamed: 0', 'cancer_in_1', 'cancer_in_2', 'cancer_in_3', 'cancer_in_3.1', 'cancer_size', 'study_yr', 'nlst', 'nlst_with_prior', 'biop', 'invas']
+Google test split: sheet 'test_set_results.csv_DEDUPED' column 'patient_id', 2347 patients
+{"cohort_patients_not_in_luna25": 2281, "google_test_patients": 2347, "selected_patients": 283, "selected_scans": 828, "patients_with_cancer_6y": 83}
+/workspace/pillar/.venv/lib/python3.10/site-packages/kornia/feature/lightglue.py:44: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+/workspace/pillar/.venv/lib/python3.10/site-packages/wandb/apis/public.py:3080: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+Loading YalaLab/Pillar0-ChestCT with revision main from HuggingFace
+2026-12-11 21:13:24,329 - Loading model from HuggingFace
+2026-12-11 21:13:30,619 - Model loaded successfully on device: cuda
+2026-12-11 21:13:30,620 - Initialized MultimodalAtlas on device: cuda
+seed0: 1584 tensors, missing 0 [], unexpected 0 []
+Loading YalaLab/Pillar0-ChestCT with revision main from HuggingFace
+2026-12-11 21:13:31,905 - Loading model from HuggingFace
+2026-12-11 21:13:35,769 - Model loaded successfully on device: cuda
+2026-12-11 21:13:35,769 - Initialized MultimodalAtlas on device: cuda
+seed1: 1584 tensors, missing 0 [], unexpected 0 []
+Loading YalaLab/Pillar0-ChestCT with revision main from HuggingFace
+2026-12-11 21:13:37,812 - Loading model from HuggingFace
+2026-12-11 21:13:38,654 - Model loaded successfully on device: cuda
+2026-12-11 21:13:38,654 - Initialized MultimodalAtlas on device: cuda
+seed2: 1584 tensors, missing 0 [], unexpected 0 []
+sybil: 1 scans, 1.6 s/scan, last ok
+sybil: 2 scans, 1.5 s/scan, last ok
+sybil: 3 scans, 1.5 s/scan, last ok
+sybil: 25 scans, 1.3 s/scan, last ok
+sybil: 50 scans, 1.2 s/scan, last ok
+sybil: 75 scans, 1.3 s/scan, last ok
+sybil: 100 scans, 1.2 s/scan, last ok
+sybil: 125 scans, 1.2 s/scan, last ok
+sybil: 150 scans, 1.2 s/scan, last ok
+sybil: 175 scans, 1.2 s/scan, last ok
+sybil: 200 scans, 1.2 s/scan, last ok
+sybil: 225 scans, 1.2 s/scan, last ok
+sybil: 250 scans, 1.2 s/scan, last ok
+sybil: 275 scans, 1.2 s/scan, last ok
+sybil: 300 scans, 1.2 s/scan, last ok
+sybil: 325 scans, 1.2 s/scan, last ok
+sybil: 350 scans, 1.2 s/scan, last ok
+sybil: 375 scans, 1.2 s/scan, last ok
+sybil: 400 scans, 1.2 s/scan, last ok
+sybil: 425 scans, 1.2 s/scan, last ok
+sybil: 450 scans, 1.2 s/scan, last ok
+sybil: 475 scans, 1.1 s/scan, last ok
+sybil: 500 scans, 1.1 s/scan, last ok
+sybil: 525 scans, 1.1 s/scan, last ok
+sybil: 550 scans, 1.1 s/scan, last ok
+sybil: 575 scans, 1.1 s/scan, last ok
+sybil: 600 scans, 1.1 s/scan, last ok
+sybil: 625 scans, 1.0 s/scan, last ok
+sybil: 650 scans, 1.0 s/scan, last ok
+sybil: 675 scans, 1.0 s/scan, last ok
+sybil: 700 scans, 1.0 s/scan, last ok
+sybil: 725 scans, 1.0 s/scan, last ok
+sybil: 750 scans, 1.0 s/scan, last ok
+sybil: 775 scans, 1.0 s/scan, last ok
+sybil: 800 scans, 1.0 s/scan, last ok
+sybil: 825 scans, 1.0 s/scan, last ok
+sybil done: 828 scans in 13.5 min
+2026-12-11 21:21:18,575 - Successfully downloaded files to /workspace/data/nlst_dcm_5wzdmpiy/b00816
+[828/828] prepared, 0 errors
+1y n=821 events=32 sybil15 0.883 | single 0.846 | current 0.890 | longit 0.906 | sybil15+current 0.922
+2y n=815 events=69 sybil15 0.800 | single 0.746 | current 0.734 | longit 0.748 | sybil15+current 0.788
+3y n=808 events=110 sybil15 0.744 | single 0.697 | current 0.680 | longit 0.685 | sybil15+current 0.732
+4y n=788 events=152 sybil15 0.730 | single 0.668 | current 0.665 | longit 0.658 | sybil15+current 0.718
+5y n=636 events=198 sybil15 0.710 | single 0.649 | current 0.709 | longit 0.707 | sybil15+current 0.737
+6y n=445 events=224 sybil15 0.716 | single 0.647 | current 0.832 | longit 0.826 | sybil15+current 0.818
