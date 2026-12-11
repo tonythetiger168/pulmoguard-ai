@@ -1,1 +1,48 @@
 preflight ok
+results pushed (started): https://github.com/tonythetiger168/pulmoguard-ai/tree/pilot-results/results/foundation_20261211_2010
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+httpcore 1.0.7 requires h11<0.15,>=0.13, but you have h11 0.16.0 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
+cpus=96 prepare_workers=6 smoke=1
+== 0/3 Hugging Face gated access ==
+HF access ok: YalaLab/Pillar0-ChestCT
+HF access ok: YalaLab/Pillar0-Sybil-1.5
+== pillar-finetune environment ==
+pillar-finetune 47506d5
+downloading uv 0.13.14 x86_64-unknown-linux-gnu
+error: Failed to build `flash-attn==2.8.3`
+  cause: The build backend returned an error
+  cause: Call to `setuptools.build_meta:__legacy__.get_requires_for_build_wheel` failed (exit status: 1)
+
+         [stderr]
+         /root/.cache/uv/builds-v0/.tmpyazulS/lib/python3.10/site-packages/setuptools/_vendor/wheel/bdist_wheel.py:4: FutureWarning: The 'wheel' package is no longer the canonical location of the 'bdist_wheel' command, and will be removed in a future release. Please update to setuptools v70.1 or later which contains an integrated version of this command.
+           warn(
+         Traceback (most recent call last):
+           File "<string>", line 14, in <module>
+           File "/root/.cache/uv/builds-v0/.tmpyazulS/lib/python3.10/site-packages/setuptools/build_meta.py", line 333, in get_requires_for_build_wheel
+             return self._get_build_requires(config_settings, requirements=[])
+           File "/root/.cache/uv/builds-v0/.tmpyazulS/lib/python3.10/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+             self.run_setup()
+           File "/root/.cache/uv/builds-v0/.tmpyazulS/lib/python3.10/site-packages/setuptools/build_meta.py", line 520, in run_setup
+             super().run_setup(setup_script=setup_script)
+           File "/root/.cache/uv/builds-v0/.tmpyazulS/lib/python3.10/site-packages/setuptools/build_meta.py", line 317, in run_setup
+             exec(code, locals())  # noqa: S102 # exec is intentional here
+           File "<string>", line 22, in <module>
+         ModuleNotFoundError: No module named 'torch'
+
+hint: `flash-attn` (v2.8.3) was included because `pillar-finetune` (v0.1.0) depends on `flash-attn`
+
+hint: This error likely indicates that `flash-attn@2.8.3` depends on `torch`, but doesn't declare it as a build dependency. If `flash-attn` is a first-party package, consider adding `torch` to its `build-system.requires`. Otherwise, either add it to your `pyproject.toml` under:
+
+[tool.uv.extra-build-dependencies]
+flash-attn = ["torch"]
+
+or `uv pip install torch` into the environment and re-run with `--no-build-isolation`.
+exit code 1; elapsed 2 min
