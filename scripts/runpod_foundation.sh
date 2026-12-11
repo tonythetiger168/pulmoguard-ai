@@ -107,9 +107,13 @@ echo "== pillar-finetune environment =="
 git clone -q https://github.com/YalaLab/pillar-finetune "$WS/pillar" && git -C "$WS/pillar" checkout -q "$PILLAR_REF"
 echo "pillar-finetune $(git -C "$WS/pillar" rev-parse --short HEAD)"
 curl -LsSf https://astral.sh/uv/install.sh | sh >/dev/null && export PATH="$HOME/.local/bin:$PATH"
-(cd "$WS/pillar" && uv sync -q && (timeout 1200 uv pip install -q flash-attn==2.8.3 --no-build-isolation || echo "flash-attn not installed (continuing)"))
-(cd "$WS/pillar" && uv run python -c "import torch, rve; print('pillar env torch', torch.__version__, torch.cuda.is_available())")
-(cd "$WS/pillar" && uv run hf download YalaLab/Pillar0-Sybil-1.5 --local-dir "$WS/sybil_ckpt" >/dev/null)
+# flash-attn 沒有宣告 torch 為建置依賴，uv sync 會失敗：先跳過它，再裝官方預編譯 wheel（失敗才退回編譯）
+FA_WHL=https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3+cu12torch2.8cxx11abiTRUE-cp310-cp310-linux_x86_64.whl
+(cd "$WS/pillar" && uv sync -q --no-install-package flash-attn \
+  && { uv pip install -q "$FA_WHL" || { uv pip install -q setuptools wheel packaging ninja psutil \
+       && timeout 1500 uv pip install -q flash-attn==2.8.3 --no-build-isolation; } || echo "flash-attn not installed (continuing)"; })
+(cd "$WS/pillar" && uv run --no-sync python -c "import torch, rve, importlib.util; print("flash_attn", importlib.util.find_spec("flash_attn") is not None, 'pillar env torch', torch.__version__, torch.cuda.is_available())")
+(cd "$WS/pillar" && uv run --no-sync hf download YalaLab/Pillar0-Sybil-1.5 --local-dir "$WS/sybil_ckpt" >/dev/null)
 
 echo "== A) LUNA25 blocks + CT-FM (background) =="
 mkdir -p "$L25"
@@ -140,7 +144,7 @@ python -m scripts.sybil15_cohort --google_xlsx "$RUN/sybil/google_test.xlsx" \
 python -m scripts.nlst_prepare --cohort "$RUN/sybil/cohort.csv" --out "$WS/data/sybil_mhd" --spacing 1.25 \
   --workers "$NW" --batch 24 > "$RUN/sybil/prepare.log" 2>&1 & SPREP=$!
 BG_PIDS="$BG_PIDS $SPREP"
-(cd "$WS/pillar" && uv run python "$PG/scripts/pillar_infer.py" sybil --cohort "$RUN/sybil/cohort.csv" \
+(cd "$WS/pillar" && uv run --no-sync python "$PG/scripts/pillar_infer.py" sybil --cohort "$RUN/sybil/cohort.csv" \
   --mhd_dir "$WS/data/sybil_mhd" --ckpt_dir "$WS/sybil_ckpt" --out "$RUN/sybil/scores.csv" --delete_mhd)
 wait "$SPREP" || echo "sybil prepare exited non-zero"; tail -2 "$RUN/sybil/prepare.log"
 python -m scripts.foundation_eval sybil --scores "$RUN/sybil/scores.csv" --cohort "$RUN/sybil/cohort.csv" \
@@ -169,7 +173,7 @@ PY
 python -m scripts.nlst_prepare --cohort "$L25CSV" --out "$WS/data/l25_mhd" --spacing 1.25 \
   --workers "$NW" --batch 24 > "$RUN/pillar/prepare.log" 2>&1 & LPREP=$!
 BG_PIDS="$BG_PIDS $LPREP"
-(cd "$WS/pillar" && uv run python "$PG/scripts/pillar_infer.py" nodule --csv "$L25CSV" \
+(cd "$WS/pillar" && uv run --no-sync python "$PG/scripts/pillar_infer.py" nodule --csv "$L25CSV" \
   --mhd_dir "$WS/data/l25_mhd" --out "$RUN/pillar/feats.npz" --delete_mhd)
 wait "$LPREP" || echo "luna25 prepare exited non-zero"; tail -2 "$RUN/pillar/prepare.log"
 push_results "pillar-0 features done"
