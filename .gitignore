@@ -25,6 +25,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.npy
-models/bundles/
+models/
 .pytest_cache/
 .ruff_cache/

@@ -103,7 +103,9 @@ def _run_bundle(bundle_root: Path, mhd_dir: Path, out: Path, uids: list[str], ta
         run([sys.executable, "-m", "monai.bundle", "run", "--config_file", "configs/inference.json",
              "--bundle_root", str(bundle_root), "--whether_raw_luna16", "True",
              "--dataset_dir", str(mhd_dir), "--data_list_file_path", str(datalist),
-             "--output_dir", str(out), "--output_filename", res.name], cwd=bundle_root)
+             "--output_dir", str(out), "--output_filename", res.name,
+             # 權重存成 CUDA tensor；沒有 GPU 時要載到 bundle 選的 device（CPU），否則載入失敗
+             "--checkpointloader#map_location", "$@device"], cwd=bundle_root)
     except Exception as e:  # 某些掃描會讓 RetinaNet 的 anchor 數對不上而整批中止 → 交給呼叫端二分
         print(f"bundle failed on {len(uids)} scans ({tag}): {type(e).__name__}", flush=True)
         return None
