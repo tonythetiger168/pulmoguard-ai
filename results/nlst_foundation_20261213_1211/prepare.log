@@ -1,0 +1,893 @@
+522 series in cohort, 522 to prepare
+2026-12-13 12:13:00,207 - Disk size needed: 1.83 GB
+2026-12-13 12:13:00,208 - Disk size available: 79.3 GB
+2026-12-13 12:13:00,490 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:13:06,049 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00000
+[24/522] prepared, 0 errors
+2026-12-13 12:13:28,999 - Disk size needed: 1.94 GB
+2026-12-13 12:13:28,999 - Disk size available: 71.65 GB
+2026-12-13 12:13:29,074 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:13:34,151 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00024
+[48/522] prepared, 0 errors
+2026-12-13 12:13:52,302 - Disk size needed: 1.82 GB
+2026-12-13 12:13:52,302 - Disk size available: 60.53 GB
+2026-12-13 12:13:52,364 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:13:57,451 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00048
+[72/522] prepared, 0 errors
+2026-12-13 12:14:15,208 - Disk size needed: 2.0 GB
+2026-12-13 12:14:15,208 - Disk size available: 59.24 GB
+2026-12-13 12:14:15,293 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:14:21,849 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00072
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:1.18852
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:333.555
+
+[96/522] prepared, 0 errors
+2026-12-13 12:14:42,148 - Disk size needed: 1.92 GB
+2026-12-13 12:14:42,148 - Disk size available: 57.51 GB
+2026-12-13 12:14:42,233 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:14:48,752 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00096
+[120/522] prepared, 0 errors
+2026-12-13 12:15:09,039 - Disk size needed: 1.8 GB
+2026-12-13 12:15:09,039 - Disk size available: 55.96 GB
+2026-12-13 12:15:09,110 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:15:14,150 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00120
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:146.27
+
+[144/522] prepared, 0 errors
+2026-12-13 12:15:31,965 - Disk size needed: 1.95 GB
+2026-12-13 12:15:31,965 - Disk size available: 55.04 GB
+2026-12-13 12:15:32,043 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:15:37,549 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00144
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:17.069
+
+[168/522] prepared, 0 errors
+2026-12-13 12:15:55,942 - Disk size needed: 1.84 GB
+2026-12-13 12:15:55,943 - Disk size available: 54.08 GB
+2026-12-13 12:15:56,012 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:16:01,052 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00168
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:277.007
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xacaa7d0): Non uniform sampling or missing slices detected,  maximum nonuniformity:323.755
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xacaa7d0): Non uniform sampling or missing slices detected,  maximum nonuniformity:15.8182
+
+[192/522] prepared, 0 errors
+2026-12-13 12:16:18,657 - Disk size needed: 1.83 GB
+2026-12-13 12:16:18,657 - Disk size available: 53.18 GB
+2026-12-13 12:16:18,728 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:16:23,751 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00192
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:2.56818
+
+[216/522] prepared, 0 errors
+2026-12-13 12:16:41,716 - Disk size needed: 1.92 GB
+2026-12-13 12:16:41,716 - Disk size available: 52.24 GB
+2026-12-13 12:16:41,806 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:16:47,348 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00216
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:1.03206
+
+[240/522] prepared, 0 errors
+2026-12-13 12:17:07,699 - Disk size needed: 1.88 GB
+2026-12-13 12:17:07,700 - Disk size available: 51.24 GB
+2026-12-13 12:17:07,797 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:17:12,849 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00240
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:1.98667
+
+[264/522] prepared, 0 errors
+2026-12-13 12:17:32,306 - Disk size needed: 1.84 GB
+2026-12-13 12:17:32,306 - Disk size available: 49.17 GB
+2026-12-13 12:17:32,375 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:17:37,452 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00264
+[288/522] prepared, 0 errors
+2026-12-13 12:17:56,306 - Disk size needed: 1.91 GB
+2026-12-13 12:17:56,306 - Disk size available: 48.17 GB
+2026-12-13 12:17:56,378 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:18:01,950 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00288
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:86.7149
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xacaa7d0): Non uniform sampling or missing slices detected,  maximum nonuniformity:327.453
+
+[312/522] prepared, 0 errors
+2026-12-13 12:18:21,826 - Disk size needed: 2.28 GB
+2026-12-13 12:18:21,826 - Disk size available: 47.18 GB
+2026-12-13 12:18:21,911 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:18:27,952 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00312
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:0.00100575
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:187.932
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:1.49254
+
+[336/522] prepared, 0 errors
+2026-12-13 12:18:47,796 - Disk size needed: 3.21 GB
+2026-12-13 12:18:47,796 - Disk size available: 46.15 GB
+2026-12-13 12:18:47,863 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:18:56,952 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00336
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:0.001
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xacaa7d0): Non uniform sampling or missing slices detected,  maximum nonuniformity:0.0010049
+
+[360/522] prepared, 0 errors
+2026-12-13 12:19:22,720 - Disk size needed: 2.56 GB
+2026-12-13 12:19:22,720 - Disk size available: 45.06 GB
+2026-12-13 12:19:22,793 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:19:30,355 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00360
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:0.001
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:35.7447
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:0.001
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:1.49342
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:0.0010049
+
+[384/522] prepared, 0 errors
+2026-12-13 12:19:51,115 - Disk size needed: 2.8 GB
+2026-12-13 12:19:51,115 - Disk size available: 44.06 GB
+2026-12-13 12:19:51,191 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:19:59,250 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00384
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xacaa7d0): Non uniform sampling or missing slices detected,  maximum nonuniformity:178.597
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:159.278
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:161.011
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xacaa7d0): Non uniform sampling or missing slices detected,  maximum nonuniformity:1.49261
+
+[408/522] prepared, 0 errors
+2026-12-13 12:20:20,667 - Disk size needed: 3.02 GB
+2026-12-13 12:20:20,667 - Disk size available: 43.07 GB
+2026-12-13 12:20:20,758 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:20:27,849 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00408
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:166.579
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:192.717
+
+[432/522] prepared, 0 errors
+2026-12-13 12:20:51,094 - Disk size needed: 2.74 GB
+2026-12-13 12:20:51,095 - Disk size available: 42.01 GB
+2026-12-13 12:20:51,186 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:20:58,849 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00432
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+Unsupported JPEG data precision 12
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:178.272
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xacaa7d0): Non uniform sampling or missing slices detected,  maximum nonuniformity:1.49254
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:1.55968
+
+[456/522] prepared, 0 errors
+2026-12-13 12:21:21,635 - Disk size needed: 3.07 GB
+2026-12-13 12:21:21,635 - Disk size available: 40.91 GB
+2026-12-13 12:21:21,711 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:21:45,260 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00456
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:0.00100575
+
+[480/522] prepared, 0 errors
+2026-12-13 12:22:07,076 - Disk size needed: 2.8 GB
+2026-12-13 12:22:07,076 - Disk size available: 39.88 GB
+2026-12-13 12:22:07,159 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:22:14,253 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00480
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:0.00100599
+
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 502
+ImageSeriesReader (0xa43cc00): Non uniform sampling or missing slices detected,  maximum nonuniformity:187.965
+
+[504/522] prepared, 0 errors
+2026-12-13 12:22:34,594 - Disk size needed: 2.42 GB
+2026-12-13 12:22:34,595 - Disk size available: 38.92 GB
+2026-12-13 12:22:34,680 - Not using s5cmd sync as the destination folder is empty or sync or progress bar is not requested
+2026-12-13 12:22:40,752 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00504
+[522/522] prepared, 0 errors
