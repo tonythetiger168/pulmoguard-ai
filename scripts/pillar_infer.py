@@ -169,6 +169,11 @@ def run_nodule(a):
             continue
         try:
             img = sitk.ReadImage(str(path))
+            if a.resample:   # 例如 nlst_validate 的 1 mm .mhd → Pillar-0 的 1.25 mm
+                sp = a.resample
+                size = [int(round(n * s / sp)) for n, s in zip(img.GetSize(), img.GetSpacing())]
+                img = sitk.Resample(img, size, sitk.Transform(), sitk.sitkLinear, img.GetOrigin(), (sp,) * 3,
+                                    img.GetDirection(), -1024, img.GetPixelID())
             arr = quantize(sitk.GetArrayFromImage(img))
             ids, centre, pooled, ctx = [], [], [], []
             for r in todo[todo.SeriesInstanceUID == uid].itertuples():
@@ -222,6 +227,7 @@ def main():
     n.add_argument("--repo", default="YalaLab/Pillar0-ChestCT")
     n.add_argument("--limit_series", type=int, default=0)
     n.add_argument("--delete_mhd", action="store_true")
+    n.add_argument("--resample", type=float, default=0.0, help="先重取樣成這個等向性間距（mm）；0 = 不重取樣")
     a = ap.parse_args()
     (run_sybil if a.mode == "sybil" else run_nodule)(a)
 
