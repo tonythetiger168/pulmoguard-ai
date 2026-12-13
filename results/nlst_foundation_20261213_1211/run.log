@@ -40,3 +40,30 @@ nodule: 500 series, 1.5 s/series
 nodule features: 1748 nodules -> /workspace/runs/nlst_foundation/cand_feats.npz
 2026-12-13 12:22:40,752 - Successfully downloaded files to /workspace/data/nlst_dcm_h6zmyg6v/b00504
 [522/522] prepared, 0 errors
+results pushed (pillar-0 candidate features done): https://github.com/tonythetiger168/pulmoguard-ai/tree/pilot-results/results/nlst_foundation_20261213_1211
+== C) CT-FM candidate scores + evaluation ==
+CT-FM job done
+  "wall_hours": 0.838,
+  "device": "cuda",
+  "gpu": "NVIDIA A40",
+  "licence_note": "LUNA25 labels are CC BY-NC 4.0: research use only, not for commercial product training"
+}
+uploaded ctfm_summary.json
+uploaded luna25_ctfm_fold0_fp16.pt
+uploaded luna25_ctfm_fold1_fp16.pt
+uploaded luna25_ctfm_fold2_fp16.pt
+uploaded luna25_ctfm_fold3_fp16.pt
+uploaded luna25_ctfm_fold4_fp16.pt
+https://github.com/tonythetiger168/pulmoguard-ai/releases/tag/luna25-ctfm-20261213_1211
+loaded 5 CT-FM fold models
+CT-FM scored 1748 / 1748 candidates -> /workspace/runs/nlst_foundation/candidates_ctfm.csv
+r18            AUC 0.8755 [0.836 0.912] AP 0.782 diff -0.0012 [-0.009  0.007]
+mn18           AUC 0.8674 [0.825 0.905] AP 0.791 diff -0.0094 [-0.017 -0.002]
+ctfm           AUC 0.8771 [0.837 0.916] AP 0.816 diff +0.0004 [-0.019  0.019]
+pillar0        AUC 0.8847 [0.847 0.92 ] AP 0.818 diff +0.0080 [-0.023  0.039]
+ens2           AUC 0.8767 [0.837 0.914] AP 0.808
+ens2+ctfm      AUC 0.8828 [0.842 0.921] AP 0.832 diff +0.0061 [-0.001  0.013]
+ens2+pillar0   AUC 0.8954 [0.857 0.93 ] AP 0.850 diff +0.0187 [0.008 0.029]
+ens4           AUC 0.8943 [0.854 0.93 ] AP 0.851 diff +0.0176 [0.007 0.029]
+all stages done in 96 min
+exit code 0; elapsed 96 min
