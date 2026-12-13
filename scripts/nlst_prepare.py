@@ -42,11 +42,11 @@ def convert_series(dicom_dir: str, out_path: str, spacing_mm: float = 1.0) -> di
 
 
 def _convert(args):
-    uid, ddir, out = args
+    uid, ddir, out, spacing = args
     try:
         dirs = [p for p in Path(ddir).rglob("*") if p.is_dir()] + [Path(ddir)]
         d = max(dirs, key=lambda p: sum(1 for f in p.iterdir() if f.is_file()))
-        info = convert_series(str(d), str(Path(out, f"{uid}.mhd")))
+        info = convert_series(str(d), str(Path(out, f"{uid}.mhd")), spacing)
         return {"SeriesInstanceUID": uid, "status": "ok", **info}
     except Exception as e:
         return {"SeriesInstanceUID": uid, "status": "error", "error": f"{type(e).__name__}: {e}"}
@@ -61,13 +61,15 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--batch", type=int, default=40)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--spacing", type=float, default=1.0, help="輸出等向性體素大小 mm（Pillar-0 / Sybil-1.5 用 1.25）")
+    ap.add_argument("--uid_col", default="SeriesInstanceUID")
     args = ap.parse_args()
 
     from idc_index import IDCClient
     c = IDCClient()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    uids = pd.read_csv(args.cohort, dtype=str).SeriesInstanceUID.tolist()
+    uids = pd.read_csv(args.cohort, dtype=str)[args.uid_col].drop_duplicates().tolist()
     if args.limit:
         uids = uids[: args.limit]
     todo = [u for u in uids if not (out / f"{u}.mhd").exists()]
@@ -81,7 +83,7 @@ def main() -> None:
             bdir = tmp_root / f"b{b:05d}"
             c.download_from_selection(seriesInstanceUID=batch, downloadDir=str(bdir),
                                       dirTemplate="%SeriesInstanceUID", show_progress_bar=False, quiet=True)
-            jobs = [(u, str(bdir / u), str(out)) for u in batch]
+            jobs = [(u, str(bdir / u), str(out), args.spacing) for u in batch]
             with open(log_path, "a") as log:
                 for r in ex.map(_convert, jobs):
                     log.write(json.dumps(r) + "\n")
@@ -91,6 +93,7 @@ def main() -> None:
             shutil.rmtree(bdir, ignore_errors=True)
             print(f"[{min(b + args.batch, len(todo))}/{len(todo)}] prepared, {n_err} errors", flush=True)
     shutil.rmtree(tmp_root, ignore_errors=True)
+    (out / "PREPARE_DONE").write_text(f"{len(todo)} series, {n_err} errors\n")
     if n_err > 0.1 * max(1, len(todo)):
         raise SystemExit(f"too many conversion errors: {n_err}")
 

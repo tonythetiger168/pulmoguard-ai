@@ -27,12 +27,42 @@ from monai.networks.nets import resnet18, resnet50
 from sklearn.metrics import average_precision_score, roc_auc_score
 from torch import nn
 
-from src.datasets.luna25 import filter_available, get_loaders, inner_split, load_annotations, make_folds
+from src.datasets.luna25 import HU_MAX, HU_MIN, filter_available, get_loaders, inner_split, load_annotations, make_folds
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 
-ARCHS = ("resnet18", "medicalnet18", "medicalnet50")
+ARCHS = ("resnet18", "medicalnet18", "medicalnet50", "ctfm")
+
+
+class CTFMClassifier(nn.Module):
+    """CT-FM（project-lighter/ct_fm_feature_extractor，Apache-2.0）：IDC 148k 張 CT 對比式自監督預訓練的
+    SegResNet 編碼器 + 全域平均池化 + 線性頭。
+    本專案的 patch 已把 HU −1000..400 縮到 0..1；CT-FM 預訓練用 HU −1024..2048 → 0..1，這裡先換回去。
+    patch 軸序 (z, y, x) 在 LPS 世界座標下就是 CT-FM 要求的 SPL 方向。"""
+
+    REPO = "project-lighter/ct_fm_feature_extractor"
+
+    def __init__(self, pretrained: bool = True):
+        super().__init__()
+        from monai.networks.nets.segresnet_ds import SegResEncoder
+        self.encoder = SegResEncoder(spatial_dims=3, in_channels=1, init_filters=32, blocks_down=(1, 2, 2, 4, 4))
+        if pretrained:
+            from huggingface_hub import hf_hub_download
+            from safetensors.torch import load_file
+            sd = load_file(hf_hub_download(self.REPO, "model.safetensors"))
+            sd = {k.split("encoder.", 1)[-1] if k.startswith("encoder.") else k: v for k, v in sd.items()}
+            missing, unexpected = self.encoder.load_state_dict(sd, strict=False)
+            print(f"CT-FM weights: {len(sd)} tensors, missing {len(missing)}, unexpected {len(unexpected)}")
+            if len(missing) > 0.1 * len(self.encoder.state_dict()):
+                raise RuntimeError(f"CT-FM weights do not match the encoder: missing {missing[:5]}")
+        self.head = nn.Sequential(nn.Dropout(0.2), nn.Linear(32 * 2 ** 4, 1))
+
+    def forward(self, x):
+        hu = x * (HU_MAX - HU_MIN) + HU_MIN
+        x = ((hu + 1024.0) / 3072.0).clamp(0, 1)
+        f = self.encoder(x)[-1]
+        return self.head(torch.flatten(nn.functional.adaptive_avg_pool3d(f, 1), 1))
 
 
 def build_model(arch: str = "resnet18", pretrained: bool = True):
@@ -40,6 +70,8 @@ def build_model(arch: str = "resnet18", pretrained: bool = True):
     權重從 Hugging Face TencentMedicalNet 下載）+ 新的線性分類頭"""
     if arch == "resnet18":
         return resnet18(spatial_dims=3, n_input_channels=1, num_classes=1).to(DEVICE)
+    if arch == "ctfm":
+        return CTFMClassifier(pretrained).to(DEVICE)
     fn, shortcut, bias, feat = {"medicalnet18": (resnet18, "A", True, 512),
                                 "medicalnet50": (resnet50, "B", False, 2048)}[arch]
     backbone = fn(pretrained=pretrained, spatial_dims=3, n_input_channels=1, feed_forward=False,
@@ -188,7 +220,8 @@ def main(cfg):
         "task": "LUNA25 nodule malignancy (benign vs malignant), patient-level CV",
         "model": {"resnet18": "MONAI 3D ResNet-18 from scratch",
                   "medicalnet18": "MedicalNet ResNet-18 (pretrained, 23 datasets) + linear head",
-                  "medicalnet50": "MedicalNet ResNet-50 (pretrained, 23 datasets) + linear head"}[cfg.arch]
+                  "medicalnet50": "MedicalNet ResNet-50 (pretrained, 23 datasets) + linear head",
+                  "ctfm": "CT-FM SegResNet encoder (pretrained, 148k IDC CTs, Apache-2.0) + linear head"}[cfg.arch]
                  + f", {cfg.size_px}^3 patch, {cfg.size_mm:g} mm FOV, lr {cfg.lr:g}",
         "arch": cfg.arch,
         "n_nodules": int(len(oof)), "n_malignant": int(oof.label.sum()),
